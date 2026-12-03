@@ -1058,6 +1058,25 @@ closeLightbox();
   }
   }
 
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nom = document.getElementById("nom").value.trim();
+  const service = document.getElementById("service").value;
+  const description = document.getElementById("description").value.trim();
+
+  const message =
+    "Bonjour HASTA PRODUCTION !%0A%0A" +
+    "Je souhaite passer une commande.%0A%0A" +
+    "Nom : " + encodeURIComponent(nom) + "%0A" +
+    "Service : " + encodeURIComponent(service) + "%0A" +
+    "Projet : " + encodeURIComponent(description);
+
+  const url = "https://wa.me/22375962865?text=" + message;
+
+  window.open(url, "_blank");
+});
+  
 </script>
 
 </body>
