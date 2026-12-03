@@ -476,6 +476,60 @@ h1{letter-spacing:-1.8px}
   color: #06100a;
   transform: translateY(-2px);
 }
+
+/* TEMOIGNAGES CLIENTS */
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.testimonial-card {
+  background: linear-gradient(145deg, #171d20, #111518);
+  border: 1px solid #26302c;
+  border-radius: 13px;
+  padding: 24px;
+  transition: .2s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: #35e87580;
+}
+
+.testimonial-stars {
+  color: #35e875;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.testimonial-card p {
+  color: #c1cbc4;
+  font-size: .92rem;
+}
+
+.testimonial-author {
+  border-top: 1px solid #26302c;
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+.testimonial-author strong {
+  display: block;
+  color: white;
+}
+
+.testimonial-author small {
+  color: #35e875;
+}
+
+@media(max-width:760px) {
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 
@@ -499,6 +553,7 @@ HASTA <span>PRODUCTION</span>
 <a href="#apropos">À propos</a>
 <a href="#services">Services</a>
 <a href="#realisations">Réalisations</a>
+  <a href="#temoignages">Témoignages</a>
 <a href="#contact">Contact</a>
 </nav>
 
@@ -686,6 +741,51 @@ HASTA <span>PRODUCTION</span>
 <img id="lightboxImage" src="" alt="Réalisation HASTA PRODUCTION">
 
 </div>
+  
+<!-- TEMOIGNAGES CLIENTS -->
+
+<section id="temoignages">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="eyebrow">Ils nous font confiance</div>
+      <h2>Ce que disent nos clients</h2>
+      <p>La satisfaction de nos clients est notre plus belle récompense.</p>
+    </div>
+
+    <div class="testimonials">
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>« Une création magnifique et un travail réalisé avec beaucoup de créativité. Je recommande vivement ! »</p>
+        <div class="testimonial-author">
+          <strong>Client HASTA PRODUCTION</strong>
+          <small>Design graphique</small>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>« Une chanson personnalisée qui correspond parfaitement à mes attentes. Merci pour ce beau travail ! »</p>
+        <div class="testimonial-author">
+          <strong>Client HASTA PRODUCTION</strong>
+          <small>Chanson personnalisée</small>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>« Une belle expérience, de bonnes idées et un résultat très satisfaisant. Je suis content du service. »</p>
+        <div class="testimonial-author">
+          <strong>Client HASTA PRODUCTION</strong>
+          <small>Création numérique</small>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+  
 
 <section class="cta">
 <div class="container cta-inner">
