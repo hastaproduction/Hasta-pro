@@ -619,6 +619,26 @@ h1{letter-spacing:-1.8px}
 .order-form button:hover {
   background: #009b40;
 }
+  .whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 18px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.whatsapp-float strong {
+  font-size: 23px;
+}
 </style>
   
 <!-- Google Analytics -->
@@ -1137,6 +1157,14 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
 });
   
 </script>
+  <a href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20avoir%20des%20informations."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contacter HASTA PRODUCTION sur WhatsApp">
+  <span>WhatsApp</span>
+  <strong>✆</strong>
+  </a>
 
 </body>
   </html>
