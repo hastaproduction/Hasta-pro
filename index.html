@@ -530,6 +530,21 @@ h1{letter-spacing:-1.8px}
     grid-template-columns: 1fr;
   }
 }
+  .share-site {
+  text-align: center;
+  padding: 25px;
+}
+
+.share-site button {
+  background: #00c853;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -875,6 +890,11 @@ HASTA <span>PRODUCTION</span>
 <span>© <span id="year"></span> HASTA PRODUCTION. Tous droits réservés.</span>
 <span>La passion de la créativité.</span>
 </div>
+  <div class="share-site">
+  <button onclick="shareSite()">
+    📤 Partager notre site
+  </button>
+  </div>
 </footer>
 
 <script>
@@ -969,6 +989,18 @@ if(event.key === 'Escape' && lightbox.classList.contains('active')) {
 closeLightbox();
 }
 });
+  function shareSite() {
+  if (navigator.share) {
+    navigator.share({
+      title: "HASTA PRODUCTION",
+      text: "Découvrez HASTA PRODUCTION : La passion de la créativité !",
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Lien du site copié !");
+  }
+  }
 
 </script>
 
