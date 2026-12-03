@@ -669,6 +669,63 @@ h1{letter-spacing:-1.8px}
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }
 }
+  
+/* SECTION QUESTIONS FREQUENTES */
+#faq {
+  padding: 70px 20px;
+  background: #0d1115;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 35px auto 0;
+}
+
+.faq-container details {
+  background: #15191d;
+  border: 1px solid #292f35;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  transition: border-color 0.3s ease;
+}
+
+.faq-container details[open] {
+  border-color: #00c853;
+}
+
+.faq-container summary {
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 30px;
+}
+
+.faq-container summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-container summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  color: #00c853;
+  font-size: 23px;
+}
+
+.faq-container details[open] summary::after {
+  content: "−";
+}
+
+.faq-container details p {
+  color: #bbb;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+  
 </style>
   
 <!-- Google Analytics -->
