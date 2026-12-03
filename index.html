@@ -652,6 +652,22 @@ h1{letter-spacing:-1.8px}
 
 .footer-legal a:hover {
   text-decoration: underline;
+  #backToTop {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  z-index: 9998;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #00c853;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
 }
 </style>
   
@@ -662,6 +678,19 @@ h1{letter-spacing:-1.8px}
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-QYDQ5HCP5X');
+  const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+  backToTop.style.display =
+    window.scrollY > 300 ? "block" : "none";
+});
+
+backToTop.addEventListener("click", function() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
 </script>
   
 </head>
@@ -1185,7 +1214,9 @@ document.getElementById("orderForm").addEventListener("submit", function(e) {
   <span>WhatsApp</span>
   <strong>✆</strong>
   </a>
-
+<button id="backToTop" title="Retour en haut" aria-label="Retour en haut">
+  ↑
+</button>
 </body>
   </html>
   
