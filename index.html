@@ -826,6 +826,25 @@ body.desktop-mode .about-art{min-height:320px}
   line-height:1.75
 }
 .hero-actions{gap:14px}
+.hero-discover{
+  display:flex;align-items:center;gap:15px;flex-wrap:wrap;
+  width:fit-content;max-width:100%;margin-top:27px;padding:12px 15px;
+  border:1px solid rgba(53,232,117,.25);border-radius:12px;
+  background:rgba(5,13,8,.62);backdrop-filter:blur(9px);
+  box-shadow:0 10px 35px rgba(0,0,0,.16)
+}
+.hero-discover-label{display:inline-flex;align-items:center;gap:8px;color:#a8f5c0;font-size:.68rem;font-weight:900;letter-spacing:1.5px;white-space:nowrap}
+.hero-discover-label .hero-kicker-dot{width:7px;height:7px}
+.hero-rotator{position:relative;display:grid;min-width:190px;min-height:24px;overflow:hidden;color:#f0f7f2;font-size:.88rem;font-weight:750}
+.hero-rotator span{grid-area:1/1;opacity:0;animation:heroWord 16s infinite}
+.hero-rotator span:nth-child(2){animation-delay:4s}
+.hero-rotator span:nth-child(3){animation-delay:8s}
+.hero-rotator span:nth-child(4){animation-delay:12s}
+.hero-discover-link{color:var(--green);font-size:.76rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.hero-discover-link:hover{text-decoration:underline}
+@keyframes heroWord{0%,4%{opacity:0;transform:translateY(9px)}8%,21%{opacity:1;transform:translateY(0)}25%,100%{opacity:0;transform:translateY(-8px)}}
+@media(max-width:560px){.hero-discover{align-items:flex-start;gap:9px 12px}.hero-rotator{order:3;flex-basis:100%;min-width:0}.hero-discover-link{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.hero-rotator span{animation:none;opacity:0}.hero-rotator span:first-child{opacity:1}}
 .hero-primary{padding:15px 21px;gap:12px;box-shadow:0 8px 30px rgba(53,232,117,.18)}
 .hero-primary span{font-size:1.15rem;transition:transform .2s}
 .hero-primary:hover span{transform:translate(3px,-3px)}
@@ -932,6 +951,17 @@ HASTA <span>PRODUCTION</span>
 <h1>IMAGINEZ.<br>CRÉONS.<br><span>MARQUONS.</span></h1>
 
 <p class="hero-lead">Vos idées méritent de devenir inoubliables. HASTA PRODUCTION donne vie à vos projets grâce au design, à la vidéo, à la musique et aux solutions digitales.</p>
+
+<div class="hero-discover">
+  <span class="hero-discover-label"><span class="hero-kicker-dot"></span> À DÉCOUVRIR</span>
+  <div class="hero-rotator" aria-label="Design graphique, vidéos publicitaires, chansons personnalisées et solutions digitales">
+    <span>Design graphique</span>
+    <span>Vidéos publicitaires</span>
+    <span>Chansons personnalisées</span>
+    <span>Sites web & créations IA</span>
+  </div>
+  <a href="#realisations" class="hero-discover-link">Voir nos créations <span aria-hidden="true">↗</span></a>
+</div>
 
 <div class="actions hero-actions">
 <a class="btn hero-primary" href="#commande">Commander un projet <span aria-hidden="true">↗</span></a>
