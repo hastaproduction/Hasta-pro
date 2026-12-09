@@ -92,6 +92,7 @@ if (form) form.addEventListener("submit", async (event) => {
 });
 
 async function showAccount(user) {
+  if (!authView || !accountView) return;
   authView.hidden = true;
   accountView.hidden = false;
   const name = user.displayName || user.email?.split("@")[0] || "Client";
