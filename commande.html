@@ -1,0 +1,923 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#090b0d"><meta name="description" content="Envoyez votre demande de création à HASTA PRODUCTION directement sur WhatsApp."><link rel="icon" type="image/png" href="images/logo.png"><link rel="apple-touch-icon" href="images/logo.png"><title>Passer une commande | HASTA PRODUCTION</title><meta name="author" content="Abdou Aliou Maïga"><meta name="robots" content="index, follow"><style>
+:root{
+--bg:#090b0d;
+--panel:#111518;
+--panel2:#171d20;
+--text:#f4f7f5;
+--muted:#a5afaa;
+--green:#35e875;
+--red:#f04444;
+--line:#26302c
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background-color:var(--bg);
+background-image:linear-gradient(rgba(5,7,8,.48),rgba(5,7,8,.72)),url("images/fondo-hasta.jpg");
+background-size:cover;
+background-position:82% center;
+background-attachment:fixed;
+color:var(--text);
+font-family:Inter,Arial,sans-serif;
+line-height:1.6
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,91%);margin:auto}
+
+.topline{
+height:3px;
+background:linear-gradient(90deg,var(--green),#101714 55%,var(--red))
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(9,11,13,.92);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.07)
+}
+
+.nav{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-weight:900;
+letter-spacing:.5px;
+font-size:1.08rem
+}
+.brand-image{
+width:48px;
+height:48px;
+object-fit:contain;
+border-radius:8px;
+flex-shrink:0
+}
+.brand-copy{display:block}
+.brand span{color:var(--green)}
+.brand small{
+display:block;
+font-size:.57rem;
+letter-spacing:3px;
+color:var(--muted);
+font-weight:600
+}
+
+.links{
+display:flex;
+align-items:center;
+gap:25px;
+color:#c7d0cb;
+font-size:.9rem
+}
+.links a:hover{color:var(--green)}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:12px 19px;
+border-radius:7px;
+background:var(--green);
+color:#06100a;
+font-weight:800;
+border:1px solid var(--green);
+transition:.2s
+}
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 30px #35e87530
+}
+.btn-outline{
+background:transparent;
+color:var(--text);
+border-color:#47524c
+}
+.btn-outline:hover{
+border-color:var(--green);
+color:var(--green);
+box-shadow:none
+}
+
+.menu{
+display:none;
+background:none;
+border:1px solid var(--line);
+color:white;
+border-radius:7px;
+padding:8px 11px;
+font-size:1.2rem
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:105px 0 92px;
+background:
+linear-gradient(90deg,rgba(5,8,7,.76),rgba(5,8,7,.28)),
+url("images/fondo-hasta.jpg") 82% center / cover no-repeat
+}
+.hero:after{
+content:"";
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:48px 48px;
+mask-image:linear-gradient(to bottom,black,transparent 85%);
+pointer-events:none
+}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{
+color:var(--green);
+font-size:.76rem;
+letter-spacing:3px;
+font-weight:800;
+text-transform:uppercase
+}
+h1{
+font-size:clamp(2.8rem,7vw,5.8rem);
+line-height:.99;
+letter-spacing:-3px;
+margin:20px 0 22px;
+font-weight:950
+}
+h1 span{color:var(--green)}
+.hero p{
+max-width:590px;
+color:#b7c1bb;
+font-size:1.08rem;
+margin-bottom:30px
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{
+margin-top:54px;
+display:flex;
+gap:28px;
+flex-wrap:wrap;
+color:#aeb8b2;
+font-size:.83rem
+}
+.hero-note b{color:white}
+
+section{padding:82px 0}
+.section-head{max-width:660px;margin-bottom:35px}
+.section-head h2{
+font-size:clamp(2rem,4vw,3rem);
+line-height:1.1;
+margin:10px 0
+}
+.section-head p{color:var(--muted);margin:0}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px
+}
+.card{
+background:linear-gradient(145deg,var(--panel2),var(--panel));
+border:1px solid var(--line);
+border-radius:13px;
+padding:24px;
+min-height:205px;
+transition:.22s
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:#35e87580
+}
+.ico{
+width:44px;
+height:44px;
+border-radius:10px;
+background:#35e87518;
+color:var(--green);
+display:grid;
+place-items:center;
+font-size:1.35rem;
+margin-bottom:17px
+}
+.card h3{margin:0 0 8px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.91rem}
+
+.about{
+background:rgba(9,13,13,.72);
+border-top:1px solid #19211d;
+border-bottom:1px solid #19211d
+}
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:55px;
+align-items:center
+}
+.about-art{
+min-height:320px;
+border-radius:18px;
+border:1px solid #29342d;
+background:
+radial-gradient(circle at 70% 25%,#245b37 0,transparent 34%),
+radial-gradient(circle at 25% 80%,#5a2020 0,transparent 32%),
+#111817;
+display:grid;
+place-items:center;
+text-align:center;
+padding:30px
+}
+.about-copy p{color:var(--muted)}
+.values{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tag{
+font-size:.78rem;
+border:1px solid #334039;
+padding:7px 11px;
+border-radius:30px;
+color:#d8e0db
+}
+
+/* GALERIE DES REALISATIONS */
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px
+}
+
+.work{
+min-height:190px;
+border-radius:13px;
+padding:20px;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+border:1px solid #29332e;
+overflow:hidden;
+position:relative;
+background:linear-gradient(145deg,#183d29,#101613);
+cursor:zoom-in;
+isolation:isolate
+}
+
+.work:nth-child(2){background:linear-gradient(145deg,#432020,#171112)}
+.work:nth-child(3){background:linear-gradient(145deg,#202b43,#10141b)}
+.work:nth-child(4){background:linear-gradient(145deg,#3a2c18,#17140f)}
+.work:nth-child(5){background:linear-gradient(145deg,#203b3a,#101817)}
+.work:nth-child(6){background:linear-gradient(145deg,#3b203c,#171018)}
+
+.work:before{
+content:"";
+position:absolute;
+width:150px;
+height:150px;
+border:1px solid #ffffff20;
+border-radius:50%;
+right:-40px;
+top:-50px;
+box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05;
+pointer-events:none
+}
+
+.work img{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .4s;
+z-index:-1
+}
+.work:hover img{transform:scale(1.06)}
+
+.work::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(transparent,rgba(0,0,0,.85));
+z-index:-1;
+pointer-events:none
+}
+
+.work small{
+color:#b8c6bd;
+text-transform:uppercase;
+letter-spacing:2px;
+font-size:.68rem;
+z-index:1
+}
+.work h3{
+margin:5px 0 0;
+z-index:1
+}
+
+/* VISIONNEUSE PLEIN ECRAN */
+
+.lightbox{
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:rgba(0,0,0,.96);
+justify-content:center;
+align-items:center;
+padding:55px 15px 25px
+}
+
+.lightbox.active{display:flex}
+
+.lightbox img{
+max-width:100%;
+max-height:88vh;
+width:auto;
+height:auto;
+object-fit:contain;
+border-radius:8px;
+box-shadow:0 0 35px rgba(0,0,0,.5)
+}
+
+.lightbox-close{
+position:absolute;
+top:12px;
+right:20px;
+width:48px;
+height:48px;
+border:none;
+border-radius:50%;
+background:#ffffff18;
+color:white;
+font-size:34px;
+line-height:1;
+cursor:pointer;
+display:grid;
+place-items:center;
+transition:.2s
+}
+.lightbox-close:hover{
+background:var(--red);
+transform:rotate(90deg)
+}
+
+.cta{
+padding:65px 0;
+background:linear-gradient(105deg,rgba(16,37,24,.86),rgba(16,21,19,.82) 55%,rgba(41,21,21,.86));
+border-top:1px solid #24372a;
+border-bottom:1px solid #352323
+}
+.cta-inner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px
+}
+.cta h2{
+font-size:clamp(1.8rem,4vw,2.7rem);
+margin:0 0 8px
+}
+.cta p{margin:0;color:#bac5bd}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px
+}
+.contact-panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+padding:25px
+}
+.contact-panel p{color:var(--muted)}
+.contact-line{
+padding:13px 0;
+border-bottom:1px solid var(--line);
+color:#dce4df
+}
+.contact-line:last-child{border:0}
+
+footer{
+border-top:1px solid var(--line);
+padding:25px 0;
+color:#8f9a93;
+font-size:.82rem
+}
+.foot{
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap
+}
+
+@media(max-width:760px){
+.links{
+display:none;
+position:absolute;
+top:76px;
+left:0;
+right:0;
+background:#0d1110;
+padding:20px 5%;
+flex-direction:column;
+align-items:flex-start;
+border-bottom:1px solid var(--line)
+}
+.links.open{display:flex}
+.menu{display:block}
+.nav>.btn{display:none}
+#desktopModeBtn{display:inline-flex!important;position:fixed!important;top:88px!important;right:12px!important;z-index:99999!important;white-space:nowrap;padding:11px 14px;font-size:.82rem;box-shadow:0 4px 18px #0009}
+#androidVersionBtn{display:inline-flex!important;position:fixed!important;top:138px!important;right:12px!important;z-index:99999!important;white-space:nowrap;padding:11px 14px;font-size:.82rem;background:#35e875;color:#06100a;border:1px solid #35e875;box-shadow:0 4px 18px #0009}
+.grid,.portfolio{grid-template-columns:1fr 1fr}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.about-art{min-height:230px}
+.cta-inner{
+align-items:flex-start;
+flex-direction:column
+}
+.hero{padding:80px 0 65px}
+section{padding:65px 0}
+.lightbox{padding:55px 10px 20px}
+.lightbox img{max-height:85vh}
+}
+
+@media(max-width:480px){
+.grid,.portfolio{grid-template-columns:1fr}
+h1{letter-spacing:-1.8px}
+.hero-note{gap:13px}
+.card{min-height:unset}
+}
+
+
+/* MODE ORDINATEUR ACTIVABLE DEPUIS LE SITE */
+body.desktop-mode{min-width:1000px}
+body.desktop-mode .container{width:min(1120px,91%)}
+body.desktop-mode .links{display:flex;position:static;flex-direction:row;align-items:center;padding:0;background:transparent;border:0;gap:18px}
+body.desktop-mode .menu{display:none}
+body.desktop-mode .nav>.btn{display:inline-flex}
+body.desktop-mode .grid,body.desktop-mode .portfolio{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.desktop-mode .about-grid,body.desktop-mode .contact-grid{grid-template-columns:1fr 1fr}
+body.desktop-mode .testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.desktop-mode .cta-inner{align-items:center;flex-direction:row}
+body.desktop-mode .hero{padding:105px 0 92px}
+body.desktop-mode section{padding:82px 0}
+body.desktop-mode .about-art{min-height:320px}
+@media(max-width:760px){
+  body.desktop-mode .links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:0;background:transparent;border:0}
+  body.desktop-mode .nav>.btn{display:inline-flex}
+  body.desktop-mode .grid,body.desktop-mode .portfolio{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.desktop-mode .about-grid,body.desktop-mode .contact-grid{grid-template-columns:1fr 1fr}
+  body.desktop-mode .testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.desktop-mode .cta-inner{align-items:center;flex-direction:row}
+}
+
+.service-order {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid #35e875;
+  color: #35e875;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.service-order:hover {
+  background: #35e875;
+  color: #06100a;
+  transform: translateY(-2px);
+}
+
+/* TEMOIGNAGES CLIENTS */
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.testimonial-card {
+  background: linear-gradient(145deg, #171d20, #111518);
+  border: 1px solid #26302c;
+  border-radius: 13px;
+  padding: 24px;
+  transition: .2s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: #35e87580;
+}
+
+.testimonial-stars {
+  color: #35e875;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.testimonial-card p {
+  color: #c1cbc4;
+  font-size: .92rem;
+}
+
+.testimonial-author {
+  border-top: 1px solid #26302c;
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+.testimonial-author strong {
+  display: block;
+  color: white;
+}
+
+.testimonial-author small {
+  color: #35e875;
+}
+
+@media(max-width:760px) {
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+}
+  .share-site {
+  text-align: center;
+  padding: 25px;
+}
+
+.share-site button {
+  background: #00c853;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+  
+/* FORMULAIRE DE COMMANDE */
+#commande {
+  padding: 70px 20px;
+  background: rgba(9,11,13,.72);
+}
+
+.order-form {
+  max-width: 600px;
+  margin: 30px auto 0;
+  padding: 30px;
+  background: #15191d;
+  border: 1px solid #292f35;
+  border-radius: 15px;
+}
+
+.order-form label {
+  display: block;
+  margin: 18px 0 8px;
+  color: white;
+  font-weight: bold;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  padding: 14px;
+  background: #090b0d;
+  color: white;
+  border: 1px solid #3b4249;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  outline: none;
+  border-color: #00c853;
+}
+
+.order-form button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: #00c853;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order-form button:hover {
+  background: #009b40;
+}
+  .whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 18px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.whatsapp-float strong {
+  font-size: 23px;
+}
+  .footer-legal {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.footer-legal a {
+  color: #00c853;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-legal a:hover {
+  text-decoration: underline;
+  #backToTop {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  z-index: 9998;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #00c853;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+}
+  
+/* SECTION QUESTIONS FREQUENTES */
+#faq {
+  padding: 70px 20px;
+  background: rgba(13,17,21,.72);
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 35px auto 0;
+}
+
+.faq-container details {
+  background: #15191d;
+  border: 1px solid #292f35;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  transition: border-color 0.3s ease;
+}
+
+.faq-container details[open] {
+  border-color: #00c853;
+}
+
+.faq-container summary {
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 30px;
+}
+
+.faq-container summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-container summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  color: #00c853;
+  font-size: 23px;
+}
+
+.faq-container details[open] summary::after {
+  content: "−";
+}
+
+.faq-container details p {
+  color: #bbb;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+  
+
+/* Navigation inférieure mobile HASTA PRODUCTION */
+.app-bottom-nav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:76px}
+  .app-bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:10000;padding:8px 5px;background:rgba(15,21,18,.96);backdrop-filter:blur(18px);border:1px solid #314238;border-radius:18px;box-shadow:0 12px 38px #000b}
+  .app-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#aebbb2;font-size:.62rem;font-weight:700;min-height:48px;text-decoration:none}
+  .app-bottom-nav a span:first-child{font-size:1.15rem;line-height:1.2}
+  .app-bottom-nav a.active{color:var(--green,#35e875)}
+  .app-bottom-nav a:active{transform:scale(.94)}
+  section{scroll-margin-top:76px}
+}
+
+
+/* ACCUEIL PREMIUM — BANNIÈRE PRINCIPALE */
+.hero{
+  min-height:590px;
+  display:flex;
+  align-items:center;
+  padding:100px 0 72px;
+  background:
+    linear-gradient(90deg,rgba(4,8,6,.91) 0%,rgba(4,8,6,.76) 48%,rgba(4,8,6,.30) 100%),
+    url("images/fondo-hasta.jpg") 82% center / cover no-repeat;
+}
+.hero-glow{
+  position:absolute;
+  width:420px;
+  height:420px;
+  left:-180px;
+  top:8%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(53,232,117,.16),transparent 68%);
+  filter:blur(12px);
+  pointer-events:none;
+  animation:heroGlow 7s ease-in-out infinite alternate;
+}
+.hero-content{max-width:790px;animation:heroEnter .8s ease both}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 14px;
+  border:1px solid rgba(53,232,117,.34);
+  border-radius:999px;
+  background:rgba(8,18,12,.58);
+  color:#d8f7e2;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:2px;
+  backdrop-filter:blur(8px)
+}
+.hero-kicker-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 13px var(--green)
+}
+.hero h1{
+  max-width:760px;
+  margin:25px 0 20px;
+  font-size:clamp(3.2rem,8vw,6.6rem);
+  line-height:.91;
+  letter-spacing:-4px;
+  text-shadow:0 5px 35px rgba(0,0,0,.32)
+}
+.hero h1 span{color:var(--green);text-shadow:0 0 30px rgba(53,232,117,.18)}
+.hero .hero-lead{
+  max-width:620px;
+  margin:0 0 30px;
+  color:#d0d9d3;
+  font-size:clamp(1rem,1.8vw,1.16rem);
+  line-height:1.75
+}
+.hero-actions{gap:14px}
+.hero-discover{
+  display:flex;align-items:center;gap:15px;flex-wrap:wrap;
+  width:fit-content;max-width:100%;margin-top:27px;padding:12px 15px;
+  border:1px solid rgba(53,232,117,.25);border-radius:12px;
+  background:rgba(5,13,8,.62);backdrop-filter:blur(9px);
+  box-shadow:0 10px 35px rgba(0,0,0,.16)
+}
+.hero-discover-label{display:inline-flex;align-items:center;gap:8px;color:#a8f5c0;font-size:.68rem;font-weight:900;letter-spacing:1.5px;white-space:nowrap}
+.hero-discover-label .hero-kicker-dot{width:7px;height:7px}
+.hero-rotator{position:relative;display:grid;min-width:190px;min-height:24px;overflow:hidden;color:#f0f7f2;font-size:.88rem;font-weight:750}
+.hero-rotator span{grid-area:1/1;opacity:0;animation:heroWord 16s infinite}
+.hero-rotator span:nth-child(2){animation-delay:4s}
+.hero-rotator span:nth-child(3){animation-delay:8s}
+.hero-rotator span:nth-child(4){animation-delay:12s}
+.hero-discover-link{color:var(--green);font-size:.76rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.hero-discover-link:hover{text-decoration:underline}
+@keyframes heroWord{0%,4%{opacity:0;transform:translateY(9px)}8%,21%{opacity:1;transform:translateY(0)}25%,100%{opacity:0;transform:translateY(-8px)}}
+@media(max-width:560px){.hero-discover{align-items:flex-start;gap:9px 12px}.hero-rotator{order:3;flex-basis:100%;min-width:0}.hero-discover-link{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.hero-rotator span{animation:none;opacity:0}.hero-rotator span:first-child{opacity:1}}
+.hero-primary{padding:15px 21px;gap:12px;box-shadow:0 8px 30px rgba(53,232,117,.18)}
+.hero-primary span{font-size:1.15rem;transition:transform .2s}
+.hero-primary:hover span{transform:translate(3px,-3px)}
+.hero-secondary{padding:15px 21px;background:rgba(8,12,10,.42);backdrop-filter:blur(6px)}
+.hero-note{margin-top:42px;gap:12px 25px}
+.hero-note span{padding-left:13px;border-left:2px solid rgba(53,232,117,.65)}
+.hero-note b{color:#fff}
+.hero-scroll{
+  display:flex;align-items:center;gap:11px;margin-top:40px;
+  color:#9eaaa2;font-size:.65rem;font-weight:800;letter-spacing:2px
+}
+.hero-scroll span{width:34px;height:1px;background:var(--green);box-shadow:0 0 10px var(--green)}
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroGlow{from{transform:translate(0,0) scale(.9);opacity:.55}to{transform:translate(80px,35px) scale(1.15);opacity:1}}
+@media(max-width:760px){
+  .hero{min-height:590px;padding:88px 0 70px;background-position:82% center}
+  .hero h1{font-size:clamp(3rem,13vw,5rem);letter-spacing:-2.5px}
+  .hero-kicker{font-size:.61rem;letter-spacing:1.4px;padding:8px 11px}
+  .hero .hero-lead{font-size:1rem}
+  .hero-actions{align-items:stretch;flex-direction:column;max-width:310px}
+  .hero-actions .btn{width:100%}
+  .hero-note{margin-top:32px;flex-direction:column;gap:10px}
+  .hero-scroll{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-content,.hero-glow{animation:none!important}
+  .hero-primary span{transition:none}
+}
+
+
+/* PORTFOLIO INTERACTIF */
+.portfolio-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 0 26px}.portfolio-filter{border:1px solid #344239;border-radius:999px;background:#111815;color:#dce8df;padding:9px 15px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.portfolio-filter:hover{border-color:var(--green);transform:translateY(-2px)}.portfolio-filter.active{background:var(--green);border-color:var(--green);color:#07110a}.work{min-height:285px;padding:20px;transition:opacity .2s,transform .2s,border-color .2s}.work[hidden]{display:none!important}.work:hover{border-color:#35e875}.work-description{position:relative;z-index:1;margin:9px 0 0;color:#d2ddd5;font-size:.84rem;line-height:1.55;max-width:95%;text-shadow:0 1px 5px #000}.work-more{position:relative;z-index:1;margin-top:13px;color:#8ff5b2;font-size:.74rem;font-weight:800;letter-spacing:.3px}.lightbox-caption{position:absolute;left:18px;right:18px;bottom:18px;text-align:center;color:#e7f2ea;font-size:.9rem;font-weight:700;text-shadow:0 2px 8px #000;pointer-events:none}.lightbox{flex-direction:column;gap:14px}@media(max-width:760px){.portfolio-filters{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:0 0 9px;scrollbar-width:thin}.portfolio-filter{flex:0 0 auto}.work{min-height:270px}}@media(max-width:480px){.work{min-height:250px}.work-description{font-size:.82rem}}
+
+
+
+/* Navigation multi-pages */
+.links a[aria-current="page"]{color:var(--green)}
+.page-intro{padding:68px 0 35px;background:linear-gradient(120deg,#102319,#111518 65%,#241414);border-bottom:1px solid var(--line)}
+.page-intro .eyebrow{margin-bottom:10px}.page-intro h1{font-size:clamp(2.1rem,5vw,3.8rem);letter-spacing:-2px;line-height:1.05;margin:8px 0 12px}.page-intro p{color:var(--muted);max-width:720px;margin:0;line-height:1.7}
+.page-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.page-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.page-preview{padding:22px;border:1px solid var(--line);border-radius:13px;background:var(--panel);text-decoration:none;color:var(--text);transition:.2s}
+.page-preview:hover{transform:translateY(-4px);border-color:var(--green)}
+.page-preview p{color:var(--muted);margin-bottom:0}
+@media(max-width:760px){.page-preview-grid{grid-template-columns:1fr}.page-intro{padding:48px 0 28px}}
+</style></head><body><div class="topline"></div><header><div class="container nav"><a class="brand" href="index.html"><img class="brand-image" src="images/logo.png" alt="Logo HASTA PRODUCTION"><span class="brand-copy">HASTA <span>PRODUCTION</span><small>LA PASSION DE LA CRÉATIVITÉ</small></span></a><nav class="links" id="navlinks"><a href="index.html">Accueil</a>
+<a href="apropos.html">À propos</a>
+<a href="services.html">Services</a>
+<a href="realisations.html">Réalisations</a>
+<a href="videos.html">Vidéos</a>
+<a href="commande.html" aria-current="page">Commander</a>
+<a href="contact.html">Contact</a></nav><a class="btn" href="contact.html">Nous contacter</a><button class="btn btn-outline" id="desktopModeBtn" type="button" aria-pressed="false">Version ordinateur</button><button class="menu" id="menubtn" aria-label="Ouvrir le menu">☰</button></div></header><main><section class="page-intro"><div class="container"><div class="eyebrow">Votre projet commence ici</div><h1>Passer une commande.</h1><p>Décrivez votre besoin. Votre demande sera préparée et envoyée directement sur WhatsApp.</p></div></section><section id="commande">
+  <div class="section-title">
+    <h2>Passer une commande</h2>
+    <p>Présentez-nous votre projet, nous vous contacterons rapidement.</p>
+  </div>
+
+  <div class="order-form">
+    <form id="orderForm">
+      <label for="nom">Votre nom</label>
+      <input type="text" id="nom" placeholder="Entrez votre nom" required>
+
+      <label for="service">Service souhaité</label>
+      <select id="service" required>
+        <option value="">Choisir un service</option>
+        <option>Création de logo</option>
+        <option>Affiche publicitaire</option>
+        <option>Vidéo publicitaire</option>
+        <option>Chanson personnalisée</option>
+        <option>Création de site web</option>
+        <option>Création avec intelligence artificielle</option>
+        <option>Autre service</option>
+      </select>
+
+      <label for="description">Description de votre projet</label>
+      <textarea id="description" rows="5" placeholder="Décrivez votre besoin..." required></textarea>
+
+      <button type="submit">Envoyer ma commande sur WhatsApp</button>
+    </form>
+  </div>
+</section></main><footer><div class="container foot"><span>© <span id="year"></span> HASTA PRODUCTION. Tous droits réservés.</span><span>La passion de la créativité.</span></div><div class="share-site"><button type="button" id="shareSite">📤 Partager notre site</button></div><div class="footer-legal"><a href="confidentialite.html">Politique de confidentialité</a></div></footer><a href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20avoir%20des%20informations." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter HASTA PRODUCTION sur WhatsApp"><span>WhatsApp</span><strong>✆</strong></a><button id="backToTop" title="Retour en haut" aria-label="Retour en haut">↑</button><nav class="app-bottom-nav" aria-label="Navigation principale"><a href="index.html"><span>⌂</span><span>Accueil</span></a><a href="services.html"><span>✦</span><span>Services</span></a><a href="realisations.html"><span>▧</span><span>Galerie</span></a><a href="commande.html"><span>＋</span><span>Commander</span></a><a href="contact.html"><span>◎</span><span>Contact</span></a></nav><script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const desktop=$('#desktopModeBtn'), viewport=$('meta[name="viewport"]');
+ function setMode(on){document.body.classList.toggle('desktop-mode',on);if(desktop){desktop.textContent=on?'Version mobile':'Version ordinateur';desktop.setAttribute('aria-pressed',String(on));}if(viewport)viewport.content=on?'width=1100, initial-scale=0.35':'width=device-width, initial-scale=1.0';try{localStorage.setItem('hastaSiteDisplayMode',on?'desktop':'mobile')}catch(e){}}
+ let saved='mobile';try{saved=localStorage.getItem('hastaSiteDisplayMode')||'mobile'}catch(e){}setMode(saved==='desktop');if(desktop)desktop.addEventListener('click',()=>setMode(!document.body.classList.contains('desktop-mode')));
+ const menu=$('#menubtn'),links=$('#navlinks');if(menu&&links){menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));}
+ const year=$('#year');if(year)year.textContent=new Date().getFullYear();
+ const top=$('#backToTop');if(top){window.addEventListener('scroll',()=>top.style.display=window.scrollY>300?'block':'none');top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ const share=$('#shareSite');if(share)share.addEventListener('click',()=>{if(navigator.share)navigator.share({title:'HASTA PRODUCTION',text:'Découvrez HASTA PRODUCTION : La passion de la créativité !',url:location.href});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert('Lien du site copié !'));});
+ const filters=document.querySelectorAll('.portfolio-filter'),works=document.querySelectorAll('.work');
+ filters.forEach(btn=>btn.addEventListener('click',()=>{const v=btn.dataset.filter;filters.forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-pressed',String(x===btn));});works.forEach(w=>w.hidden=v!=='all'&&w.dataset.category!==v);}));
+ const box=$('#lightbox'),img=$('#lightboxImage'),close=$('#lightboxClose'),caption=$('#lightboxCaption');let previous=null;
+ function open(work){const im=work.querySelector('img'),h=work.querySelector('h3'),p=work.querySelector('.work-description');if(!box||!img)return;previous=document.activeElement;img.src=im.src;img.alt=im.alt;if(caption)caption.textContent=h.textContent+(p?' — '+p.textContent:'');box.classList.add('active');document.body.style.overflow='hidden';if(close)close.focus();}
+ function shut(){if(!box)return;box.classList.remove('active');if(img)img.src='';if(caption)caption.textContent='';document.body.style.overflow='';if(previous)previous.focus();}
+ works.forEach(w=>{w.addEventListener('click',()=>open(w));w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(w);}})});
+ if(close)close.addEventListener('click',shut);if(box){box.addEventListener('click',e=>{if(e.target===box)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('active'))shut()});}
+ const form=$('#orderForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();const nom=$('#nom').value.trim(),service=$('#service').value,description=$('#description').value.trim();const message='Bonjour HASTA PRODUCTION !\n\nJe souhaite passer une commande.\n\nNom : '+nom+'\nService : '+service+'\nProjet : '+description;window.open('https://wa.me/22375962865?text='+encodeURIComponent(message),'_blank','noopener');});
+})();
+</script></body></html>
