@@ -919,6 +919,7 @@ body.desktop-mode .about-art{min-height:320px}
  function shut(){if(!box)return;box.classList.remove('active');if(img)img.src='';if(caption)caption.textContent='';document.body.style.overflow='';if(previous)previous.focus();}
  works.forEach(w=>{w.addEventListener('click',()=>open(w));w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(w);}})});
  if(close)close.addEventListener('click',shut);if(box){box.addEventListener('click',e=>{if(e.target===box)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('active'))shut()});}
- const form=$('#orderForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();const nom=$('#nom').value.trim(),service=$('#service').value,description=$('#description').value.trim();const message='Bonjour HASTA PRODUCTION !\n\nJe souhaite passer une commande.\n\nNom : '+nom+'\nService : '+service+'\nProjet : '+description;window.open('https://wa.me/22375962865?text='+encodeURIComponent(message),'_blank','noopener');});
+ /* Le module Firebase enregistre la commande puis ouvre WhatsApp. */
 })();
-</script></body></html>
+</script><script type="module" src="client-space.js?v=1"></script>
+</body></html>
