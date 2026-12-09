@@ -248,16 +248,31 @@ export default function App() {
     if (active === 'Commandes') {
       return (
         <>
-          <SectionHeading title="Suivi des commandes" subtitle="Retrouvez les informations de vos projets." />
-          <View style={styles.emptyPanel}>
-            <View style={styles.emptyIconBox}><Text style={styles.emptyIcon}>◷</Text></View>
-            <Text style={styles.cardTitle}>Votre espace de suivi</Text>
-            <Text style={[styles.muted, { textAlign: 'center' }]}>
-              La gestion des commandes dans l’application mobile sera activée après la connexion sécurisée à Firebase.
-            </Text>
-            <ActionButton label="Ouvrir l’espace client du site" onPress={() => openExternal(CLIENT_SPACE)} />
-          </View>
-          <Text style={styles.note}>Vos commandes ne sont pas encore synchronisées dans cette version mobile.</Text>
+          <SectionHeading title="Mes commandes" subtitle="Passez une demande et suivez son évolution." />
+          {!user ? <View style={styles.emptyPanel}>
+            <Text style={styles.cardTitle}>Connexion nécessaire</Text>
+            <Text style={styles.muted}>Connectez-vous pour créer et consulter vos commandes.</Text>
+            <ActionButton label="Me connecter" onPress={() => setActive('Compte')} />
+          </View> : <>
+            <View style={styles.formCard}>
+              <Text style={styles.cardTitle}>Nouvelle commande</Text>
+              <Text style={styles.fieldLabel}>Service</Text>
+              <View style={styles.choiceRow}>
+                {services.map(item => <TouchableOpacity key={item.title} onPress={() => setOrderService(item.title)} style={[styles.choice, orderService === item.title && styles.choiceSelected]}><Text style={styles.choiceText}>{item.title}</Text></TouchableOpacity>)}
+              </View>
+              <Text style={styles.fieldLabel}>Description du projet</Text>
+              <TextInput value={orderDescription} onChangeText={setOrderDescription} multiline placeholder="Décrivez votre besoin..." placeholderTextColor="#829087" style={[styles.fieldInput, styles.multiline]} />
+              <ActionButton label={orderBusy ? "Enregistrement…" : "Envoyer ma commande"} onPress={submitOrder} />
+            </View>
+            <Text style={styles.cardTitle}>Historique ({orders.length})</Text>
+            {orders.map((item: any) => <View key={item.id} style={styles.serviceCard}>
+              <Text style={styles.cardTitle}>{item.service || "Commande"}</Text>
+              <Text style={styles.muted}>{item.description || ""}</Text>
+              <Text style={styles.orderStatus}>{item.status || "Reçue"}</Text>
+            </View>)}
+            {!orders.length && <Text style={styles.muted}>Aucune commande pour le moment.</Text>}
+          </>}
+          {!!feedback && <Text style={styles.feedback}>{feedback}</Text>}
         </>
       );
     }
