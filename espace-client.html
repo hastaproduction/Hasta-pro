@@ -948,4 +948,11 @@ body.desktop-mode .about-art{min-height:320px}
  /* Les commandes sont enregistrées par client-space.js dans Firestore. */
 })();
 </script><script type="module" src="client-space.js?v=1"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("Service worker HASTA :", error));
+  });
+}
+</script>
 </body></html>
