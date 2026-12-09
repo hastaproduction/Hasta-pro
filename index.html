@@ -766,6 +766,95 @@ body.desktop-mode .about-art{min-height:320px}
   .app-bottom-nav a:active{transform:scale(.94)}
   section{scroll-margin-top:76px}
 }
+
+
+/* ACCUEIL PREMIUM — BANNIÈRE PRINCIPALE */
+.hero{
+  min-height:590px;
+  display:flex;
+  align-items:center;
+  padding:100px 0 72px;
+  background:
+    linear-gradient(90deg,rgba(4,8,6,.91) 0%,rgba(4,8,6,.76) 48%,rgba(4,8,6,.30) 100%),
+    url("images/fondo-hasta.jpg") 82% center / cover no-repeat;
+}
+.hero-glow{
+  position:absolute;
+  width:420px;
+  height:420px;
+  left:-180px;
+  top:8%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(53,232,117,.16),transparent 68%);
+  filter:blur(12px);
+  pointer-events:none;
+  animation:heroGlow 7s ease-in-out infinite alternate;
+}
+.hero-content{max-width:790px;animation:heroEnter .8s ease both}
+.hero-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 14px;
+  border:1px solid rgba(53,232,117,.34);
+  border-radius:999px;
+  background:rgba(8,18,12,.58);
+  color:#d8f7e2;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:2px;
+  backdrop-filter:blur(8px)
+}
+.hero-kicker-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 13px var(--green)
+}
+.hero h1{
+  max-width:760px;
+  margin:25px 0 20px;
+  font-size:clamp(3.2rem,8vw,6.6rem);
+  line-height:.91;
+  letter-spacing:-4px;
+  text-shadow:0 5px 35px rgba(0,0,0,.32)
+}
+.hero h1 span{color:var(--green);text-shadow:0 0 30px rgba(53,232,117,.18)}
+.hero .hero-lead{
+  max-width:620px;
+  margin:0 0 30px;
+  color:#d0d9d3;
+  font-size:clamp(1rem,1.8vw,1.16rem);
+  line-height:1.75
+}
+.hero-actions{gap:14px}
+.hero-primary{padding:15px 21px;gap:12px;box-shadow:0 8px 30px rgba(53,232,117,.18)}
+.hero-primary span{font-size:1.15rem;transition:transform .2s}
+.hero-primary:hover span{transform:translate(3px,-3px)}
+.hero-secondary{padding:15px 21px;background:rgba(8,12,10,.42);backdrop-filter:blur(6px)}
+.hero-note{margin-top:42px;gap:12px 25px}
+.hero-note span{padding-left:13px;border-left:2px solid rgba(53,232,117,.65)}
+.hero-note b{color:#fff}
+.hero-scroll{
+  display:flex;align-items:center;gap:11px;margin-top:40px;
+  color:#9eaaa2;font-size:.65rem;font-weight:800;letter-spacing:2px
+}
+.hero-scroll span{width:34px;height:1px;background:var(--green);box-shadow:0 0 10px var(--green)}
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroGlow{from{transform:translate(0,0) scale(.9);opacity:.55}to{transform:translate(80px,35px) scale(1.15);opacity:1}}
+@media(max-width:760px){
+  .hero{min-height:590px;padding:88px 0 70px;background-position:82% center}
+  .hero h1{font-size:clamp(3rem,13vw,5rem);letter-spacing:-2.5px}
+  .hero-kicker{font-size:.61rem;letter-spacing:1.4px;padding:8px 11px}
+  .hero .hero-lead{font-size:1rem}
+  .hero-actions{align-items:stretch;flex-direction:column;max-width:310px}
+  .hero-actions .btn{width:100%}
+  .hero-note{margin-top:32px;flex-direction:column;gap:10px}
+  .hero-scroll{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-content,.hero-glow{animation:none!important}
+  .hero-primary span{transition:none}
+}
+
 </style>
   
 <!-- Google Analytics -->
@@ -830,25 +919,28 @@ HASTA <span>PRODUCTION</span>
 <main>
 
 <section class="hero" id="accueil">
+<div class="hero-glow" aria-hidden="true"></div>
 <div class="container">
 <div class="hero-content">
 
-<div class="eyebrow">Studio créatif · Design · Production</div>
+<div class="hero-kicker"><span class="hero-kicker-dot"></span> STUDIO CRÉATIF · DESIGN · PRODUCTION</div>
 
-<h1>DONNONS VIE<br>À VOS <span>IDÉES.</span></h1>
+<h1>IMAGINEZ.<br>CRÉONS.<br><span>MARQUONS.</span></h1>
 
-<p>De la musique à l'image, du design au digital : nous transformons vos idées en créations qui marquent les esprits.</p>
+<p class="hero-lead">Vos idées méritent de devenir inoubliables. HASTA PRODUCTION donne vie à vos projets grâce au design, à la vidéo, à la musique et aux solutions digitales.</p>
 
-<div class="actions">
-<a class="btn" href="#services">Découvrir nos services ↗</a>
-<a class="btn btn-outline" href="#realisations">Voir nos réalisations</a>
+<div class="actions hero-actions">
+<a class="btn hero-primary" href="#commande">Commander un projet <span aria-hidden="true">↗</span></a>
+<a class="btn btn-outline hero-secondary" href="#realisations">Explorer nos créations</a>
 </div>
 
 <div class="hero-note">
-<span><b>Créativité</b> sans limites</span>
-<span><b>Qualité</b> & passion</span>
-<span><b>Votre idée</b>, notre mission</span>
+<span><b>Design</b> & identité visuelle</span>
+<span><b>Vidéo</b> & production musicale</span>
+<span><b>Digital</b> & innovation</span>
 </div>
+
+<div class="hero-scroll" aria-hidden="true"><span></span> DÉCOUVRIR HASTA PRODUCTION</div>
 
 </div>
 </div>
