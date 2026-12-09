@@ -1,0 +1,89 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'abdoualioumaiga32@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      // Each client can access only their own profile.
+      // Admin access is intentionally not granted to client documents.
+      allow get, create, update: if isOwner(userId);
+      allow list, delete: if false;
+    }
+
+    match /orders/{orderId} {
+      // A client may create an order only for their own authenticated account.
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasAll([
+          'userId', 'customerName', 'customerEmail',
+          'service', 'description', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'userId', 'customerName', 'customerEmail',
+          'service', 'description', 'status', 'createdAt'
+        ])
+        && request.resource.data.customerName is string
+        && request.resource.data.customerEmail is string
+        && request.resource.data.service is string
+        && request.resource.data.description is string
+        && request.resource.data.status == 'Reçue'
+        && request.resource.data.createdAt is string;
+
+      // Clients see only their own orders; the authenticated admin can see all.
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      // Only the admin may change the status, never the customer/order identity.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status'])
+        && request.resource.data.status in [
+          'Reçue', 'En cours', 'Terminée', 'Annulée'
+        ];
+
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      // Only the admin can create status notifications.
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          'userId', 'orderId', 'service', 'status',
+          'message', 'read', 'pushStatus', 'createdAt'
+        ])
+        && request.resource.data.userId is string
+        && request.resource.data.read == false;
+
+      // A client can read only notifications addressed to their UID.
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      // A client can only mark their own notification as read.
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['read'])
+        && request.resource.data.read == true;
+
+      allow delete: if false;
+    }
+
+    // All other collections are denied unless explicitly added above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
