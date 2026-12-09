@@ -38,7 +38,11 @@
 html{scroll-behavior:smooth}
 body{
 margin:0;
-background:var(--bg);
+background-color:var(--bg);
+background-image:linear-gradient(rgba(5,7,8,.48),rgba(5,7,8,.72)),url("images/fondo-hasta.jpg");
+background-size:cover;
+background-position:82% center;
+background-attachment:fixed;
 color:var(--text);
 font-family:Inter,Arial,sans-serif;
 line-height:1.6
@@ -144,9 +148,8 @@ position:relative;
 overflow:hidden;
 padding:105px 0 92px;
 background:
-radial-gradient(ellipse at 78% 28%,#173321 0,transparent 37%),
-radial-gradient(ellipse at 5% 90%,#341818 0,transparent 30%),
-linear-gradient(135deg,#0a0e0c,#090b0d 60%)
+linear-gradient(90deg,rgba(5,8,7,.76),rgba(5,8,7,.28)),
+url("images/fondo-hasta.jpg") 82% center / cover no-repeat
 }
 .hero:after{
 content:"";
@@ -233,7 +236,7 @@ margin-bottom:17px
 .card p{margin:0;color:var(--muted);font-size:.91rem}
 
 .about{
-background:#0e1212;
+background:rgba(9,13,13,.72);
 border-top:1px solid #19211d;
 border-bottom:1px solid #19211d
 }
@@ -389,7 +392,7 @@ transform:rotate(90deg)
 
 .cta{
 padding:65px 0;
-background:linear-gradient(105deg,#102518,#101513 55%,#291515);
+background:linear-gradient(105deg,rgba(16,37,24,.86),rgba(16,21,19,.82) 55%,rgba(41,21,21,.86));
 border-top:1px solid #24372a;
 border-bottom:1px solid #352323
 }
@@ -564,7 +567,7 @@ h1{letter-spacing:-1.8px}
 /* FORMULAIRE DE COMMANDE */
 #commande {
   padding: 70px 20px;
-  background: #090b0d;
+  background: rgba(9,11,13,.72);
 }
 
 .order-form {
@@ -673,7 +676,7 @@ h1{letter-spacing:-1.8px}
 /* SECTION QUESTIONS FREQUENTES */
 #faq {
   padding: 70px 20px;
-  background: #0d1115;
+  background: rgba(13,17,21,.72);
 }
 
 .faq-container {
