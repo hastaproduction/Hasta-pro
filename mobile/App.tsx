@@ -3,6 +3,9 @@ import {
   ActivityIndicator, Alert, Linking, SafeAreaView, ScrollView, StatusBar,
   StyleSheet, Text, TextInput, TouchableOpacity, View
 } from 'react-native';
+import { auth, db } from './firebase';
+import { onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, User } from 'firebase/auth';
+import { doc, setDoc, collection, query, where, getDocs, addDoc } from 'firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { initializeApp, getApps } from 'firebase/app';
 import {
@@ -93,6 +96,86 @@ function Field({ label, value, onChangeText, placeholder, secureTextEntry = fals
 
 export default function App() {
   const [active, setActive] = useState<Tab>('Accueil');
+  const [user, setUser] = useState<User | null>(null);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [feedback, setFeedback] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [orders, setOrders] = useState<any[]>([]);
+  const [orderService, setOrderService] = useState('Design graphique');
+  const [orderDescription, setOrderDescription] = useState('');
+  const [orderBusy, setOrderBusy] = useState(false);
+
+  useEffect(() => onAuthStateChanged(auth, setUser), []);
+  useEffect(() => {
+    if (!user) { setOrders([]); return; }
+    let activeRequest = true;
+    (async () => {
+      try {
+        const q = query(collection(db, 'orders'), where('userId', '==', user.uid));
+        const snapshot = await getDocs(q);
+        if (activeRequest) {
+          const items = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+          items.sort((a: any, b: any) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+          setOrders(items);
+        }
+      } catch {
+        if (activeRequest) setFeedback('Impossible de charger les commandes. Vérifiez les règles Firestore.');
+      }
+    })();
+    return () => { activeRequest = false; };
+  }, [user]);
+
+  const submitAuth = async () => {
+    if (!authEmail.trim() || !authPassword) { setFeedback('Saisissez votre e-mail et votre mot de passe.'); return; }
+    if (authMode === 'register' && !authName.trim()) { setFeedback('Saisissez votre nom complet.'); return; }
+    setBusy(true); setFeedback('');
+    try {
+      if (authMode === 'register') {
+        const result = await createUserWithEmailAndPassword(auth, authEmail.trim(), authPassword);
+        await updateProfile(result.user, { displayName: authName.trim() });
+        await setDoc(doc(db, 'users', result.user.uid), {
+          uid: result.user.uid, name: authName.trim(), email: authEmail.trim(), createdAt: new Date().toISOString()
+        });
+        setFeedback('Compte créé avec succès.');
+      } else {
+        await signInWithEmailAndPassword(auth, authEmail.trim(), authPassword);
+        setFeedback('Connexion réussie.');
+      }
+      setAuthPassword('');
+    } catch (error: any) {
+      const messages: Record<string, string> = {
+        'auth/email-already-in-use': 'Cette adresse possède déjà un compte.',
+        'auth/invalid-email': 'Adresse e-mail invalide.',
+        'auth/weak-password': 'Le mot de passe doit contenir au moins 6 caractères.',
+        'auth/invalid-credential': 'E-mail ou mot de passe incorrect.',
+        'auth/network-request-failed': 'Connexion Internet impossible.'
+      };
+      setFeedback(messages[error?.code] || error?.message || 'Une erreur est survenue.');
+    } finally { setBusy(false); }
+  };
+
+  const submitOrder = async () => {
+    if (!user) { setActive('Compte'); setFeedback('Connectez-vous pour passer une commande.'); return; }
+    if (!orderDescription.trim()) { setFeedback('Décrivez votre projet avant de continuer.'); return; }
+    setOrderBusy(true); setFeedback('');
+    try {
+      await addDoc(collection(db, 'orders'), {
+        userId: user.uid, customerName: user.displayName || user.email?.split('@')[0] || 'Client',
+        customerEmail: user.email || '', service: orderService, description: orderDescription.trim(),
+        status: 'Reçue', createdAt: new Date().toISOString()
+      });
+      setOrderDescription('');
+      const q = query(collection(db, 'orders'), where('userId', '==', user.uid));
+      const snapshot = await getDocs(q);
+      setOrders(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+      setFeedback('Commande enregistrée avec succès.');
+    } catch (error: any) {
+      setFeedback(error?.message || 'Commande non enregistrée. Vérifiez les règles Firestore.');
+    } finally { setOrderBusy(false); }
+  };
   const [user, setUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [registerMode, setRegisterMode] = useState(false);
