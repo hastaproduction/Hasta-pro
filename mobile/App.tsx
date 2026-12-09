@@ -279,15 +279,31 @@ export default function App() {
 
     return (
       <>
-        <SectionHeading title="Mon compte" subtitle="Vos accès et les moyens de nous joindre." />
-        <View style={styles.accountCard}>
+        <SectionHeading title="Mon compte" subtitle="Votre espace client HASTA PRODUCTION." />
+        {!user ? <View style={styles.formCard}>
+          <View style={styles.modeRow}>
+            <TouchableOpacity onPress={() => { setAuthMode('login'); setFeedback(''); }} style={[styles.modeButton, authMode === 'login' && styles.modeActive]}><Text style={styles.modeText}>Connexion</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => { setAuthMode('register'); setFeedback(''); }} style={[styles.modeButton, authMode === 'register' && styles.modeActive]}><Text style={styles.modeText}>Créer un compte</Text></TouchableOpacity>
+          </View>
+          {authMode === 'register' && <>
+            <Text style={styles.fieldLabel}>Nom complet</Text>
+            <TextInput value={authName} onChangeText={setAuthName} placeholder="Votre nom" placeholderTextColor="#829087" style={styles.fieldInput} />
+          </>}
+          <Text style={styles.fieldLabel}>Adresse e-mail</Text>
+          <TextInput value={authEmail} onChangeText={setAuthEmail} autoCapitalize="none" keyboardType="email-address" placeholder="exemple@email.com" placeholderTextColor="#829087" style={styles.fieldInput} />
+          <Text style={styles.fieldLabel}>Mot de passe</Text>
+          <TextInput value={authPassword} onChangeText={setAuthPassword} secureTextEntry placeholder="6 caractères minimum" placeholderTextColor="#829087" style={styles.fieldInput} />
+          <ActionButton label={busy ? "Veuillez patienter…" : authMode === 'login' ? "Se connecter" : "Créer mon compte"} onPress={submitAuth} />
+          {!!feedback && <Text style={styles.feedback}>{feedback}</Text>}
+        </View> : <View style={styles.accountCard}>
           <View style={styles.accountAvatar}><Text style={styles.accountAvatarText}>H</Text></View>
-          <Text style={styles.cardTitle}>Bienvenue chez HASTA</Text>
-          <Text style={[styles.muted, { textAlign: 'center' }]}>
-            Connectez-vous à votre espace client pour retrouver vos informations et vos échanges.
-          </Text>
-          <ActionButton label="Accéder à mon espace client" onPress={() => openExternal(CLIENT_SPACE)} />
-        </View>
+          <Text style={styles.cardTitle}>Bonjour, {user.displayName || user.email}</Text>
+          <Text style={styles.muted}>{user.email}</Text>
+          <Text style={styles.muted}>Commandes enregistrées : {orders.length}</Text>
+          <ActionButton label="Voir mes commandes" onPress={() => setActive('Commandes')} />
+          <ActionButton label="Me déconnecter" secondary onPress={() => signOut(auth).then(() => setFeedback('Vous êtes déconnecté.'))} />
+          {!!feedback && <Text style={styles.feedback}>{feedback}</Text>}
+        </View>}
         <View style={styles.serviceCard}>
           <Text style={styles.cardTitle}>Restons en contact</Text>
           <Text style={styles.muted}>WhatsApp : +223 75 96 28 65</Text>
@@ -392,6 +408,20 @@ const styles = StyleSheet.create({
   accountCard: { backgroundColor: PANEL, borderWidth: 1, borderColor: '#29382e', borderRadius: 16, padding: 20, alignItems: 'center', marginBottom: 12 },
   accountAvatar: { width: 58, height: 58, borderRadius: 18, backgroundColor: '#1b3423', borderWidth: 1, borderColor: '#3b6546', alignItems: 'center', justifyContent: 'center', marginBottom: 13 },
   accountAvatarText: { color: GREEN, fontSize: 29, fontWeight: '900' },
+  formCard: { backgroundColor: PANEL, borderWidth: 1, borderColor: '#29382e', borderRadius: 16, padding: 17, marginBottom: 14 },
+  fieldLabel: { color: '#dce7df', fontSize: 12, fontWeight: '800', marginTop: 13, marginBottom: 7 },
+  fieldInput: { minHeight: 48, borderWidth: 1, borderColor: '#34443a', borderRadius: 10, paddingHorizontal: 12, color: '#fff', backgroundColor: '#0b100d', fontSize: 13 },
+  multiline: { minHeight: 105, textAlignVertical: 'top', paddingTop: 12 },
+  modeRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
+  modeButton: { flex: 1, padding: 11, borderRadius: 9, borderWidth: 1, borderColor: '#34443a', alignItems: 'center' },
+  modeActive: { backgroundColor: '#1b3423', borderColor: GREEN },
+  modeText: { color: '#eaf3ec', fontSize: 12, fontWeight: '800' },
+  choiceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  choice: { borderWidth: 1, borderColor: '#34443a', borderRadius: 18, paddingHorizontal: 10, paddingVertical: 8 },
+  choiceSelected: { borderColor: GREEN, backgroundColor: '#1b3423' },
+  choiceText: { color: '#eaf3ec', fontSize: 10 },
+  orderStatus: { color: GREEN, fontSize: 11, fontWeight: '900', marginTop: 9 },
+  feedback: { color: GREEN, fontSize: 12, lineHeight: 18, marginTop: 12 },
   version: { color: '#718077', textAlign: 'center', fontSize: 9, letterSpacing: 1.4, marginTop: 18 },
   nav: { minHeight: 72, backgroundColor: '#101612', borderTopWidth: 1, borderTopColor: '#253229', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingHorizontal: 3, paddingTop: 5, paddingBottom: 4 },
   navItem: { flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 2 },
