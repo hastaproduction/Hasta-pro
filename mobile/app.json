@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "HASTA PRODUCTION",
+    "slug": "hasta-production-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "hastaproduction",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hastaproduction.mobile"
+    },
+    "android": {
+      "package": "com.hastaproduction.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#090b0d"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo"
+    ],
+    "extra": {
+      "websiteUrl": "https://hastaproduction.github.io/Hasta-pro/"
+    }
+  }
+}
