@@ -2,7 +2,7 @@
   "expo": {
     "name": "HASTA PRODUCTION",
     "slug": "hasta-production-mobile",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "scheme": "hastaproduction",
@@ -12,6 +12,7 @@
     },
     "android": {
       "package": "com.hastaproduction.mobile",
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#090b0d"
       },
