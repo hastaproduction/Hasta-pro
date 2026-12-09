@@ -476,6 +476,29 @@ h1{letter-spacing:-1.8px}
 .card{min-height:unset}
 }
 
+
+/* MODE ORDINATEUR ACTIVABLE DEPUIS LE SITE */
+body.desktop-mode{min-width:1000px}
+body.desktop-mode .container{width:min(1120px,91%)}
+body.desktop-mode .links{display:flex;position:static;flex-direction:row;align-items:center;padding:0;background:transparent;border:0;gap:18px}
+body.desktop-mode .menu{display:none}
+body.desktop-mode .nav>.btn{display:inline-flex}
+body.desktop-mode .grid,body.desktop-mode .portfolio{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.desktop-mode .about-grid,body.desktop-mode .contact-grid{grid-template-columns:1fr 1fr}
+body.desktop-mode .testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.desktop-mode .cta-inner{align-items:center;flex-direction:row}
+body.desktop-mode .hero{padding:105px 0 92px}
+body.desktop-mode section{padding:82px 0}
+body.desktop-mode .about-art{min-height:320px}
+@media(max-width:760px){
+  body.desktop-mode .links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:0;background:transparent;border:0}
+  body.desktop-mode .nav>.btn{display:inline-flex}
+  body.desktop-mode .grid,body.desktop-mode .portfolio{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.desktop-mode .about-grid,body.desktop-mode .contact-grid{grid-template-columns:1fr 1fr}
+  body.desktop-mode .testimonials{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.desktop-mode .cta-inner{align-items:center;flex-direction:row}
+}
+
 .service-order {
   display: inline-block;
   margin-top: 18px;
@@ -783,6 +806,7 @@ HASTA <span>PRODUCTION</span>
 </nav>
 
 <a class="btn" href="#contact">Nous contacter</a>
+<button class="btn btn-outline" id="desktopModeBtn" type="button" aria-pressed="false">Version ordinateur</button>
 <button class="menu" id="menubtn" aria-label="Ouvrir le menu">☰</button>
 
 </div>
@@ -1182,6 +1206,24 @@ HASTA <span>PRODUCTION</span>
 </footer>
 
 <script>
+
+
+/* BASCULEMENT VERSION MOBILE / ORDINATEUR */
+const desktopModeButton = document.getElementById('desktopModeBtn');
+const viewportMeta = document.querySelector('meta[name="viewport"]');
+function setDesktopMode(enabled) {
+  document.body.classList.toggle('desktop-mode', enabled);
+  desktopModeButton.textContent = enabled ? 'Version mobile' : 'Version ordinateur';
+  desktopModeButton.setAttribute('aria-pressed', String(enabled));
+  viewportMeta.setAttribute('content', enabled ? 'width=1100, initial-scale=0.35' : 'width=device-width, initial-scale=1.0');
+  try { localStorage.setItem('hastaSiteDisplayMode', enabled ? 'desktop' : 'mobile'); } catch (error) {}
+}
+let savedDisplayMode = 'mobile';
+try { savedDisplayMode = localStorage.getItem('hastaSiteDisplayMode') || 'mobile'; } catch (error) {}
+setDesktopMode(savedDisplayMode === 'desktop');
+desktopModeButton.addEventListener('click', () => {
+  setDesktopMode(!document.body.classList.contains('desktop-mode'));
+});
 
 /* MENU MOBILE */
 
