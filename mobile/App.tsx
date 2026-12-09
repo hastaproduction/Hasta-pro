@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, User } from 'firebase/auth';
-import { doc, setDoc, collection, query, where, getDocs, addDoc } from 'firebase/firestore';
+import { doc, setDoc, collection, query, where, onSnapshot, addDoc } from 'firebase/firestore';
 
 type Tab = 'Accueil' | 'Services' | 'Portfolio' | 'Commandes' | 'Compte';
 
@@ -112,26 +112,38 @@ export default function App() {
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
   const [orders, setOrders] = useState<any[]>([]);
+  const [notifications, setNotifications] = useState<any[]>([]);
   const [orderService, setOrderService] = useState('Design graphique');
   const [orderDescription, setOrderDescription] = useState('');
   const [orderBusy, setOrderBusy] = useState(false);
 
   useEffect(() => onAuthStateChanged(auth, setUser), []);
   useEffect(() => {
-    if (!user) { setOrders([]); return; }
-    let mounted = true;
-    (async () => {
-      try {
-        const q = query(collection(db, 'orders'), where('userId', '==', user.uid));
-        const snapshot = await getDocs(q);
-        if (mounted) {
-          const items = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
-          items.sort((a: any, b: any) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-          setOrders(items);
-        }
-      } catch { if (mounted) setFeedback('Impossible de charger les commandes. Vérifiez les règles Firestore.'); }
-    })();
-    return () => { mounted = false; };
+    if (!user) {
+      setOrders([]);
+      setNotifications([]);
+      return;
+    }
+
+    const ordersQuery = query(collection(db, 'orders'), where('userId', '==', user.uid));
+    const notificationsQuery = query(collection(db, 'notifications'), where('userId', '==', user.uid));
+
+    const unsubscribeOrders = onSnapshot(ordersQuery, snapshot => {
+      const items = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+      items.sort((a: any, b: any) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      setOrders(items);
+    }, () => setFeedback('Impossible d’actualiser les commandes. Vérifiez les règles Firestore.'));
+
+    const unsubscribeNotifications = onSnapshot(notificationsQuery, snapshot => {
+      const items = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+      items.sort((a: any, b: any) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      setNotifications(items);
+    }, () => setFeedback('Impossible d’actualiser les notifications. Vérifiez les règles Firestore.'));
+
+    return () => {
+      unsubscribeOrders();
+      unsubscribeNotifications();
+    };
   }, [user]);
 
   const submitAuth = async () => {
@@ -159,9 +171,6 @@ export default function App() {
     try {
       await addDoc(collection(db, 'orders'), { userId: user.uid, customerName: user.displayName || user.email?.split('@')[0] || 'Client', customerEmail: user.email || '', service: orderService, description: orderDescription.trim(), status: 'Reçue', createdAt: new Date().toISOString() });
       setOrderDescription('');
-      const q = query(collection(db, 'orders'), where('userId', '==', user.uid));
-      const snapshot = await getDocs(q);
-      setOrders(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
       setFeedback('Commande enregistrée avec succès.');
     } catch (error: any) { setFeedback(error?.message || 'Commande non enregistrée. Vérifiez les règles Firestore.'); }
     finally { setOrderBusy(false); }
@@ -304,6 +313,19 @@ export default function App() {
           <ActionButton label="Me déconnecter" secondary onPress={() => signOut(auth).then(() => setFeedback('Vous êtes déconnecté.'))} />
           {!!feedback && <Text style={styles.feedback}>{feedback}</Text>}
         </View>}
+        <View style={styles.serviceCard}>
+          <Text style={styles.cardTitle}>Mes notifications ({notifications.length})</Text>
+          {notifications.length === 0 ? (
+            <Text style={styles.muted}>Aucune notification pour le moment. Les mises à jour apparaîtront ici automatiquement.</Text>
+          ) : notifications.map((item: any) => (
+            <View key={item.id} style={{ borderTopWidth: 1, borderTopColor: '#29382e', paddingTop: 10, marginTop: 10 }}>
+              <Text style={styles.cardTitle}>{item.service || 'Mise à jour de commande'}</Text>
+              <Text style={styles.muted}>{item.message || 'Votre commande a été mise à jour.'}</Text>
+              <Text style={styles.orderStatus}>{item.status || 'Information'}</Text>
+              <Text style={styles.muted}>{item.read ? 'Lue' : 'Non lue'}</Text>
+            </View>
+          ))}
+        </View>
         <View style={styles.serviceCard}>
           <Text style={styles.cardTitle}>Restons en contact</Text>
           <Text style={styles.muted}>WhatsApp : +223 75 96 28 65</Text>
