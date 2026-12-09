@@ -17,9 +17,6 @@
       },
       "edgeToEdgeEnabled": true
     },
-    "plugins": [
-      "expo"
-    ],
     "extra": {
       "websiteUrl": "https://hastaproduction.github.io/Hasta-pro/"
     }
