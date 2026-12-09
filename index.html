@@ -855,6 +855,10 @@ body.desktop-mode .about-art{min-height:320px}
   .hero-primary span{transition:none}
 }
 
+
+/* PORTFOLIO INTERACTIF */
+.portfolio-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 0 26px}.portfolio-filter{border:1px solid #344239;border-radius:999px;background:#111815;color:#dce8df;padding:9px 15px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}.portfolio-filter:hover{border-color:var(--green);transform:translateY(-2px)}.portfolio-filter.active{background:var(--green);border-color:var(--green);color:#07110a}.work{min-height:285px;padding:20px;transition:opacity .2s,transform .2s,border-color .2s}.work[hidden]{display:none!important}.work:hover{border-color:#35e875}.work-description{position:relative;z-index:1;margin:9px 0 0;color:#d2ddd5;font-size:.84rem;line-height:1.55;max-width:95%;text-shadow:0 1px 5px #000}.work-more{position:relative;z-index:1;margin-top:13px;color:#8ff5b2;font-size:.74rem;font-weight:800;letter-spacing:.3px}.lightbox-caption{position:absolute;left:18px;right:18px;bottom:18px;text-align:center;color:#e7f2ea;font-size:.9rem;font-weight:700;text-shadow:0 2px 8px #000;pointer-events:none}.lightbox{flex-direction:column;gap:14px}@media(max-width:760px){.portfolio-filters{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:0 0 9px;scrollbar-width:thin}.portfolio-filter{flex:0 0 auto}.work{min-height:270px}}@media(max-width:480px){.work{min-height:250px}.work-description{font-size:.82rem}}
+
 </style>
   
 <!-- Google Analytics -->
@@ -1037,56 +1041,18 @@ HASTA <span>PRODUCTION</span>
 
 <!-- SECTION REALISATIONS -->
 
-<section id="realisations">
-<div class="container">
-
-<div class="section-head">
-<div class="eyebrow">Notre univers créatif</div>
-<h2>Nos réalisations</h2>
-<p>Un aperçu des domaines dans lesquels nous donnons vie aux idées. Appuie sur une image pour la visionner en plein écran.</p>
-</div>
-
-<div class="portfolio">
-
-<div class="work" role="button" tabindex="0" aria-label="Voir les chansons sur mesure en plein écran">
-<img src="images/realisation-musique.jpg" alt="Chansons personnalisées">
-<small>Musique</small>
-<h3>Chansons sur mesure</h3>
-</div>
-
-<div class="work" role="button" tabindex="0" aria-label="Voir les affiches et flyers en plein écran">
-<img src="images/realisation-design.jpg" alt="Affiches et flyers">
-<small>Communication</small>
-<h3>Affiches & flyers</h3>
-</div>
-
-<div class="work" role="button" tabindex="0" aria-label="Voir les vidéos publicitaires en plein écran">
-<img src="images/realisation-video.jpg" alt="Vidéos publicitaires">
-<small>Vidéo</small>
-<h3>Publicité & montage</h3>
-</div>
-
-<div class="work" role="button" tabindex="0" aria-label="Voir les créations de logos en plein écran">
-<img src="images/realisation-logo.jpg" alt="Création de logos">
-<small>Identité</small>
-<h3>Logos & branding</h3>
-</div>
-
-<div class="work" role="button" tabindex="0" aria-label="Voir les sites web en plein écran">
-<img src="images/realisation-site.jpg" alt="Création de sites web">
-<small>Digital</small>
-<h3>Sites web</h3>
-</div>
-
-<div class="work" role="button" tabindex="0" aria-label="Voir les créations IA en plein écran">
-<img src="images/realisation-ia.jpg" alt="Créations par intelligence artificielle">
-<small>Innovation</small>
-<h3>Créations IA</h3>
-</div>
-
-</div>
-</div>
-</section>
+<section id="realisations"><div class="container"><div class="section-head"><div class="eyebrow">Notre univers créatif</div><h2>Nos réalisations</h2><p>Explorez nos créations par catégorie. Appuyez sur une réalisation pour la découvrir en plein écran.</p></div><div class="portfolio-filters" role="group" aria-label="Filtrer les réalisations"><button class="portfolio-filter active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
+<button class="portfolio-filter" type="button" data-filter="musique" aria-pressed="false">Musique</button>
+<button class="portfolio-filter" type="button" data-filter="design" aria-pressed="false">Design</button>
+<button class="portfolio-filter" type="button" data-filter="video" aria-pressed="false">Vidéo</button>
+<button class="portfolio-filter" type="button" data-filter="logo" aria-pressed="false">Logos</button>
+<button class="portfolio-filter" type="button" data-filter="web" aria-pressed="false">Sites web</button>
+<button class="portfolio-filter" type="button" data-filter="ia" aria-pressed="false">Créations IA</button></div><div class="portfolio"><article class="work" data-category="musique" role="button" tabindex="0" aria-label="Voir Chansons sur mesure en plein écran"><img src="images/realisation-musique.jpg" alt="Exemple : Chansons sur mesure"><small>Musique</small><h3>Chansons sur mesure</h3><p class="work-description">Des créations musicales personnalisées pour célébrer un événement, raconter une histoire ou transmettre une émotion.</p><span class="work-more">Voir la réalisation ↗</span></article>
+<article class="work" data-category="design" role="button" tabindex="0" aria-label="Voir Affiches & flyers en plein écran"><img src="images/realisation-design.jpg" alt="Exemple : Affiches & flyers"><small>Communication visuelle</small><h3>Affiches & flyers</h3><p class="work-description">Des visuels percutants conçus pour attirer l’attention et mettre en valeur vos événements et activités.</p><span class="work-more">Voir la réalisation ↗</span></article>
+<article class="work" data-category="video" role="button" tabindex="0" aria-label="Voir Publicité & montage en plein écran"><img src="images/realisation-video.jpg" alt="Exemple : Publicité & montage"><small>Vidéo</small><h3>Publicité & montage</h3><p class="work-description">Des contenus vidéo créatifs pour présenter vos produits, promouvoir vos services et raconter votre marque.</p><span class="work-more">Voir la réalisation ↗</span></article>
+<article class="work" data-category="logo" role="button" tabindex="0" aria-label="Voir Logos & branding en plein écran"><img src="images/realisation-logo.jpg" alt="Exemple : Logos & branding"><small>Identité visuelle</small><h3>Logos & branding</h3><p class="work-description">Des identités visuelles distinctives pour donner à votre activité une image cohérente et reconnaissable.</p><span class="work-more">Voir la réalisation ↗</span></article>
+<article class="work" data-category="web" role="button" tabindex="0" aria-label="Voir Sites web en plein écran"><img src="images/realisation-site.jpg" alt="Exemple : Sites web"><small>Digital</small><h3>Sites web</h3><p class="work-description">Des sites modernes, adaptés aux téléphones et ordinateurs, pour présenter votre activité sur Internet.</p><span class="work-more">Voir la réalisation ↗</span></article>
+<article class="work" data-category="ia" role="button" tabindex="0" aria-label="Voir Créations IA en plein écran"><img src="images/realisation-ia.jpg" alt="Exemple : Créations IA"><small>Innovation</small><h3>Créations IA</h3><p class="work-description">Des images et concepts visuels originaux réalisés avec des outils d’intelligence artificielle.</p><span class="work-more">Voir la réalisation ↗</span></article></div></div></section>
 
 <!-- FENETRE DE VISIONNAGE -->
 
@@ -1095,6 +1061,7 @@ HASTA <span>PRODUCTION</span>
 <button class="lightbox-close" id="lightboxClose" aria-label="Fermer la visionneuse">&times;</button>
 
 <img id="lightboxImage" src="" alt="Réalisation HASTA PRODUCTION">
+<div class="lightbox-caption" id="lightboxCaption" aria-live="polite"></div>
 
 </div>
   
@@ -1361,10 +1328,14 @@ let previousFocus = null;
 
 /* Ouvrir une image */
 
-function openLightbox(image) {
+function openLightbox(work) {
+const image = work.querySelector('img');
+const title = work.querySelector('h3');
+const description = work.querySelector('.work-description');
 previousFocus = document.activeElement;
 lightboxImage.src = image.src;
 lightboxImage.alt = image.alt;
+document.getElementById('lightboxCaption').textContent = title.textContent + ' — ' + description.textContent;
 lightbox.classList.add('active');
 document.body.style.overflow = 'hidden';
 closeButton.focus();
@@ -1375,6 +1346,7 @@ closeButton.focus();
 function closeLightbox() {
 lightbox.classList.remove('active');
 lightboxImage.src = '';
+document.getElementById('lightboxCaption').textContent = '';
 document.body.style.overflow = '';
 
 if(previousFocus) {
@@ -1382,14 +1354,29 @@ previousFocus.focus();
 }
 }
 
+/* FILTRES DU PORTFOLIO */
+const portfolioFilters = document.querySelectorAll('.portfolio-filter');
+const portfolioWorks = document.querySelectorAll('.work');
+portfolioFilters.forEach(filterButton => {
+filterButton.addEventListener('click', () => {
+const selected = filterButton.dataset.filter;
+portfolioFilters.forEach(button => {
+const active = button === filterButton;
+button.classList.toggle('active', active);
+button.setAttribute('aria-pressed', String(active));
+});
+portfolioWorks.forEach(work => {
+work.hidden = selected !== 'all' && work.dataset.category !== selected;
+});
+});
+});
+
 /* Clic sur les réalisations */
 
 document.querySelectorAll('.work').forEach(work => {
 
-const image = work.querySelector('img');
-
 work.addEventListener('click', () => {
-openLightbox(image);
+openLightbox(work);
 });
 
 /* Fonctionnement avec le clavier */
@@ -1397,7 +1384,7 @@ openLightbox(image);
 work.addEventListener('keydown', event => {
 if(event.key === 'Enter' || event.key === ' ') {
 event.preventDefault();
-openLightbox(image);
+openLightbox(work);
 }
 });
 
