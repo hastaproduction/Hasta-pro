@@ -19,7 +19,10 @@
       "edgeToEdgeEnabled": true
     },
     "extra": {
-      "websiteUrl": "https://hastaproduction.github.io/Hasta-pro/"
+      "websiteUrl": "https://hastaproduction.github.io/Hasta-pro/",
+      "eas": {
+        "projectId": "d858faec-230b-4e2c-8e34-17b7d6dcf26b"
+      }
     }
   }
 }
