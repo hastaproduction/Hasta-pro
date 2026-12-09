@@ -735,7 +735,7 @@ body.desktop-mode .about-art{min-height:320px}
 .app-bottom-nav{display:none}
 @media(max-width:760px){
   body{padding-bottom:76px}
-  .app-bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:10000;padding:8px 5px;background:rgba(15,21,18,.96);backdrop-filter:blur(18px);border:1px solid #314238;border-radius:18px;box-shadow:0 12px 38px #000b}
+  .app-bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:10000;padding:8px 5px;background:rgba(15,21,18,.96);backdrop-filter:blur(18px);border:1px solid #314238;border-radius:18px;box-shadow:0 12px 38px #000b}
   .app-bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#aebbb2;font-size:.62rem;font-weight:700;min-height:48px;text-decoration:none}
   .app-bottom-nav a span:first-child{font-size:1.15rem;line-height:1.2}
   .app-bottom-nav a.active{color:var(--green,#35e875)}
@@ -872,6 +872,7 @@ body.desktop-mode .about-art{min-height:320px}
 <a href="realisations.html">Réalisations</a>
 <a href="videos.html">Vidéos</a>
 <a href="commande.html">Commander</a>
+<a href="espace-client.html">Espace client</a>
 <a href="contact.html">Contact</a></nav><a class="btn" href="contact.html">Nous contacter</a><button class="btn btn-outline" id="desktopModeBtn" type="button" aria-pressed="false">Version ordinateur</button><button class="menu" id="menubtn" aria-label="Ouvrir le menu">☰</button></div></header><main><section class="page-intro"><div class="container"><div class="eyebrow">Notre identité</div><h1>La créativité au service de vos ambitions.</h1><p>Découvrez HASTA PRODUCTION, notre vision et les valeurs qui guident chaque création.</p></div></section><section class="about" id="apropos">
 <div class="container about-grid">
 
@@ -939,7 +940,7 @@ body.desktop-mode .about-art{min-height:320px}
 
     </div>
   </div>
-</section></main><footer><div class="container foot"><span>© <span id="year"></span> HASTA PRODUCTION. Tous droits réservés.</span><span>La passion de la créativité.</span></div><div class="share-site"><button type="button" id="shareSite">📤 Partager notre site</button></div><div class="footer-legal"><a href="confidentialite.html">Politique de confidentialité</a></div></footer><a href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20avoir%20des%20informations." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter HASTA PRODUCTION sur WhatsApp"><span>WhatsApp</span><strong>✆</strong></a><button id="backToTop" title="Retour en haut" aria-label="Retour en haut">↑</button><nav class="app-bottom-nav" aria-label="Navigation principale"><a href="index.html"><span>⌂</span><span>Accueil</span></a><a href="services.html"><span>✦</span><span>Services</span></a><a href="realisations.html"><span>▧</span><span>Galerie</span></a><a href="commande.html"><span>＋</span><span>Commander</span></a><a href="contact.html"><span>◎</span><span>Contact</span></a></nav><script>
+</section></main><footer><div class="container foot"><span>© <span id="year"></span> HASTA PRODUCTION. Tous droits réservés.</span><span>La passion de la créativité.</span></div><div class="share-site"><button type="button" id="shareSite">📤 Partager notre site</button></div><div class="footer-legal"><a href="confidentialite.html">Politique de confidentialité</a></div></footer><a href="https://wa.me/22375962865?text=Bonjour%20HASTA%20PRODUCTION%2C%20je%20souhaite%20avoir%20des%20informations." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contacter HASTA PRODUCTION sur WhatsApp"><span>WhatsApp</span><strong>✆</strong></a><button id="backToTop" title="Retour en haut" aria-label="Retour en haut">↑</button><nav class="app-bottom-nav" aria-label="Navigation principale"><a href="index.html"><span>⌂</span><span>Accueil</span></a><a href="services.html"><span>✦</span><span>Services</span></a><a href="realisations.html"><span>▧</span><span>Galerie</span></a><a href="commande.html"><span>＋</span><span>Commander</span></a><a href="espace-client.html"><span>◎</span><span>Compte</span></a><a href="contact.html"><span>◎</span><span>Contact</span></a></nav><script>
 (function(){
  const $=s=>document.querySelector(s);
  const desktop=$('#desktopModeBtn'), viewport=$('meta[name="viewport"]');
