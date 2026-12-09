@@ -1,58 +1,324 @@
 import React, { useState } from 'react';
-import { SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  Linking,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
-type Tab = 'Accueil' | 'Services' | 'Réalisations' | 'Commandes' | 'Compte';
+type Tab = 'Accueil' | 'Services' | 'Portfolio' | 'Commandes' | 'Compte';
 
 const GREEN = '#35e875';
 const RED = '#f04444';
-const tabs: Tab[] = ['Accueil', 'Services', 'Réalisations', 'Commandes', 'Compte'];
+const BG = '#080b09';
+const PANEL = '#111815';
+const MUTED = '#a5b2aa';
+const WEBSITE = 'https://hastaproduction.github.io/Hasta-pro/';
+const CLIENT_SPACE = 'https://hastaproduction.github.io/Hasta-pro/espace-client.html';
+const WHATSAPP = 'https://wa.me/22375962865';
+const EMAIL = 'mailto:hastaproduction223@gmail.com';
 
-const services = [
-  { icon: '✦', title: 'Design graphique', detail: 'Affiches, logos et créations visuelles.' },
-  { icon: '▶', title: 'Vidéos publicitaires', detail: 'Des contenus vidéo pour présenter vos activités.' },
-  { icon: '♫', title: 'Création musicale', detail: 'Des chansons personnalisées.' },
-  { icon: '⌘', title: 'Sites web', detail: 'Des vitrines numériques pour vos projets.' },
-  { icon: '✧', title: 'Créations IA', detail: 'Images et vidéos assistées par intelligence artificielle.' },
+const tabs: { label: Tab; icon: string }[] = [
+  { label: 'Accueil', icon: '⌂' },
+  { label: 'Services', icon: '✦' },
+  { label: 'Portfolio', icon: '▧' },
+  { label: 'Commandes', icon: '◷' },
+  { label: 'Compte', icon: '◉' },
 ];
 
-function Action({ label, onPress, secondary = false }: { label: string; onPress: () => void; secondary?: boolean }) {
-  return <TouchableOpacity accessibilityRole="button" onPress={onPress} style={[styles.action, secondary && styles.actionSecondary]}><Text style={[styles.actionText, secondary && styles.actionTextSecondary]}>{label}</Text></TouchableOpacity>;
+const services = [
+  { icon: '✦', title: 'Design graphique', detail: 'Affiches, flyers, logos et identités visuelles.', tag: 'DESIGN' },
+  { icon: '▶', title: 'Vidéos publicitaires', detail: 'Des vidéos dynamiques pour valoriser votre activité.', tag: 'VIDÉO' },
+  { icon: '♫', title: 'Création musicale', detail: 'Des chansons personnalisées pour vos moments importants.', tag: 'MUSIQUE' },
+  { icon: '⌘', title: 'Sites web', detail: 'Des sites modernes pour donner une présence en ligne à vos projets.', tag: 'WEB' },
+  { icon: '✧', title: 'Créations IA', detail: 'Images et vidéos créatives assistées par intelligence artificielle.', tag: 'IA' },
+];
+
+async function openExternal(url: string) {
+  try {
+    await Linking.openURL(url);
+  } catch {
+    Alert.alert('Lien indisponible', 'Impossible d’ouvrir ce lien sur cet appareil.');
+  }
+}
+
+function ActionButton({
+  label,
+  onPress,
+  secondary = false,
+}: {
+  label: string;
+  onPress: () => void;
+  secondary?: boolean;
+}) {
+  return (
+    <TouchableOpacity
+      accessibilityRole="button"
+      onPress={onPress}
+      activeOpacity={0.8}
+      style={[styles.action, secondary && styles.actionSecondary]}
+    >
+      <Text style={[styles.actionText, secondary && styles.actionTextSecondary]}>{label}</Text>
+      <Text style={[styles.actionArrow, secondary && styles.actionTextSecondary]}>›</Text>
+    </TouchableOpacity>
+  );
+}
+
+function SectionHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <View style={styles.sectionHeadingWrap}>
+      <View style={styles.sectionAccent} />
+      <View style={{ flex: 1 }}>
+        <Text style={styles.sectionHeading}>{title}</Text>
+        <Text style={styles.muted}>{subtitle}</Text>
+      </View>
+    </View>
+  );
+}
+
+function ServiceCard({ item }: { item: (typeof services)[number] }) {
+  return (
+    <View style={styles.serviceCard}>
+      <View style={styles.serviceTop}>
+        <View style={styles.iconBox}><Text style={styles.serviceIcon}>{item.icon}</Text></View>
+        <Text style={styles.serviceTag}>{item.tag}</Text>
+      </View>
+      <Text style={styles.cardTitle}>{item.title}</Text>
+      <Text style={styles.muted}>{item.detail}</Text>
+    </View>
+  );
+}
+
+function BrandLine() {
+  return <View style={styles.brandLine}><View style={styles.greenLine} /><View style={styles.redLine} /></View>;
 }
 
 export default function App() {
   const [active, setActive] = useState<Tab>('Accueil');
 
-  const content = () => {
-    if (active === 'Accueil') return <>
-      <View style={styles.hero}>
-        <Text style={styles.kicker}>STUDIO CRÉATIF • MALI</Text>
-        <Text style={styles.heroTitle}>HASTA <Text style={{color:GREEN}}>PRODUCTION</Text></Text>
-        <Text style={styles.heroSubtitle}>La passion de la créativité.</Text>
-        <Text style={styles.body}>Donnez vie à vos idées avec des créations visuelles, audiovisuelles et numériques.</Text>
-        <Action label="Découvrir nos services" onPress={() => setActive('Services')} />
-        <Action label="Voir nos réalisations" secondary onPress={() => setActive('Réalisations')} />
-        <View style={styles.brandLine}><View style={styles.greenLine}/><View style={styles.redLine}/></View>
-      </View>
-      <SectionTitle title="Nos domaines de création" subtitle="Des solutions créatives pour vos projets." />
-      {services.slice(0,3).map(item => <ServiceCard key={item.title} item={item}/>)}
-    </>;
-    if (active === 'Services') return <><SectionTitle title="Nos services" subtitle="Explorez nos domaines de création." />{services.map(item => <ServiceCard key={item.title} item={item}/>)}</>;
-    if (active === 'Réalisations') return <><SectionTitle title="Nos réalisations" subtitle="Découvrez prochainement notre galerie de créations."/><View style={styles.empty}><Text style={styles.emptyIcon}>▧</Text><Text style={styles.cardTitle}>Galerie en préparation</Text><Text style={styles.muted}>Les visuels et vidéos du portfolio seront intégrés dans cette section.</Text></View></>;
-    if (active === 'Commandes') return <><SectionTitle title="Vos commandes" subtitle="Retrouvez ici votre espace de suivi."/><View style={styles.empty}><Text style={styles.emptyIcon}>◷</Text><Text style={styles.cardTitle}>Connectez-vous à votre espace client</Text><Text style={styles.muted}>Le suivi sécurisé des commandes sera relié à Firebase dans la prochaine étape.</Text><Action label="Ouvrir le site HASTA PRODUCTION" onPress={() => setActive('Compte')}/></View></>;
-    return <><SectionTitle title="Votre compte" subtitle="Accédez aux services HASTA PRODUCTION."/><View style={styles.card}><Text style={styles.cardTitle}>Espace client</Text><Text style={styles.muted}>La connexion et les données de votre compte seront connectées à Firebase après configuration sécurisée.</Text><Action label="Visiter le site" onPress={() => setActive('Accueil')}/></View><View style={styles.card}><Text style={styles.cardTitle}>Contact</Text><Text style={styles.muted}>Écrivez-nous sur WhatsApp ou consultez notre site web.</Text><Text style={styles.link}>hastaproduction.github.io/Hasta-pro</Text></View></>;
+  const renderContent = () => {
+    if (active === 'Accueil') {
+      return (
+        <>
+          <View style={styles.hero}>
+            <View style={styles.heroTop}>
+              <View style={styles.liveDot} />
+              <Text style={styles.kicker}>STUDIO CRÉATIF • MALI</Text>
+            </View>
+            <Text style={styles.heroTitle}>HASTA</Text>
+            <Text style={styles.heroTitleGreen}>PRODUCTION</Text>
+            <Text style={styles.heroSubtitle}>La passion de la créativité.</Text>
+            <Text style={styles.heroBody}>
+              Transformons vos idées en créations visuelles, audiovisuelles et numériques qui marquent les esprits.
+            </Text>
+            <ActionButton label="Découvrir nos services" onPress={() => setActive('Services')} />
+            <TouchableOpacity
+              accessibilityRole="button"
+              onPress={() => setActive('Portfolio')}
+              style={styles.textButton}
+            >
+              <Text style={styles.textButtonLabel}>Explorer nos réalisations  →</Text>
+            </TouchableOpacity>
+            <BrandLine />
+            <Text style={styles.heroFoot}>CRÉATIVITÉ · QUALITÉ · INNOVATION</Text>
+          </View>
+
+          <View style={styles.statsRow}>
+            <View style={styles.statCard}><Text style={styles.statNumber}>05</Text><Text style={styles.statLabel}>DOMAINES</Text></View>
+            <View style={styles.statCard}><Text style={styles.statNumber}>∞</Text><Text style={styles.statLabel}>IDÉES</Text></View>
+            <View style={styles.statCard}><Text style={styles.statNumber}>223</Text><Text style={styles.statLabel}>MALI</Text></View>
+          </View>
+
+          <SectionHeading title="Nos expertises" subtitle="Un seul studio, plusieurs façons de créer." />
+          {services.slice(0, 3).map(item => <ServiceCard key={item.title} item={item} />)}
+          <ActionButton label="Voir tous les services" secondary onPress={() => setActive('Services')} />
+
+          <View style={styles.contactBanner}>
+            <Text style={styles.bannerEyebrow}>UN PROJET EN TÊTE ?</Text>
+            <Text style={styles.bannerTitle}>Parlons de votre idée.</Text>
+            <Text style={styles.muted}>Contactez notre équipe pour discuter de votre prochaine création.</Text>
+            <ActionButton label="Nous contacter sur WhatsApp" onPress={() => openExternal(WHATSAPP)} />
+          </View>
+        </>
+      );
+    }
+
+    if (active === 'Services') {
+      return (
+        <>
+          <SectionHeading title="Nos services" subtitle="Des solutions créatives adaptées à vos projets." />
+          {services.map(item => <ServiceCard key={item.title} item={item} />)}
+          <View style={styles.contactBanner}>
+            <Text style={styles.bannerEyebrow}>PASSons À L’ACTION</Text>
+            <Text style={styles.bannerTitle}>Quel est votre projet ?</Text>
+            <Text style={styles.muted}>Échangeons directement pour définir votre besoin.</Text>
+            <ActionButton label="Demander un devis" onPress={() => openExternal(WHATSAPP)} />
+          </View>
+        </>
+      );
+    }
+
+    if (active === 'Portfolio') {
+      return (
+        <>
+          <SectionHeading title="Nos réalisations" subtitle="Un aperçu de l’univers créatif HASTA PRODUCTION." />
+          <View style={styles.emptyPanel}>
+            <View style={styles.emptyIconBox}><Text style={styles.emptyIcon}>▧</Text></View>
+            <Text style={styles.cardTitle}>La galerie arrive bientôt</Text>
+            <Text style={[styles.muted, { textAlign: 'center' }]}>
+              Les affiches, vidéos, créations musicales et projets web seront présentés ici.
+            </Text>
+            <ActionButton label="Visiter notre site web" onPress={() => openExternal(WEBSITE)} />
+          </View>
+        </>
+      );
+    }
+
+    if (active === 'Commandes') {
+      return (
+        <>
+          <SectionHeading title="Suivi des commandes" subtitle="Retrouvez les informations de vos projets." />
+          <View style={styles.emptyPanel}>
+            <View style={styles.emptyIconBox}><Text style={styles.emptyIcon}>◷</Text></View>
+            <Text style={styles.cardTitle}>Votre espace de suivi</Text>
+            <Text style={[styles.muted, { textAlign: 'center' }]}>
+              La gestion des commandes dans l’application mobile sera activée après la connexion sécurisée à Firebase.
+            </Text>
+            <ActionButton label="Ouvrir l’espace client du site" onPress={() => openExternal(CLIENT_SPACE)} />
+          </View>
+          <Text style={styles.note}>Vos commandes ne sont pas encore synchronisées dans cette version mobile.</Text>
+        </>
+      );
+    }
+
+    return (
+      <>
+        <SectionHeading title="Mon compte" subtitle="Vos accès et les moyens de nous joindre." />
+        <View style={styles.accountCard}>
+          <View style={styles.accountAvatar}><Text style={styles.accountAvatarText}>H</Text></View>
+          <Text style={styles.cardTitle}>Bienvenue chez HASTA</Text>
+          <Text style={[styles.muted, { textAlign: 'center' }]}>
+            Connectez-vous à votre espace client pour retrouver vos informations et vos échanges.
+          </Text>
+          <ActionButton label="Accéder à mon espace client" onPress={() => openExternal(CLIENT_SPACE)} />
+        </View>
+        <View style={styles.serviceCard}>
+          <Text style={styles.cardTitle}>Restons en contact</Text>
+          <Text style={styles.muted}>WhatsApp : +223 75 96 28 65</Text>
+          <ActionButton label="Écrire sur WhatsApp" onPress={() => openExternal(WHATSAPP)} />
+          <ActionButton label="Envoyer un e-mail" secondary onPress={() => openExternal(EMAIL)} />
+          <ActionButton label="Visiter notre site web" secondary onPress={() => openExternal(WEBSITE)} />
+        </View>
+        <Text style={styles.version}>HASTA PRODUCTION · VERSION MOBILE</Text>
+      </>
+    );
   };
 
-  return <SafeAreaView style={styles.safe}>
-    <StatusBar barStyle="light-content" backgroundColor="#090b0d"/>
-    <View style={styles.header}><View><Text style={styles.logo}>HASTA <Text style={{color:GREEN}}>PRODUCTION</Text></Text><Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text></View><View style={styles.statusDot}/></View>
-    <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>{content()}<Text style={styles.footer}>© HASTA PRODUCTION</Text></ScrollView>
-    <View style={styles.nav}>{tabs.map(tab => <TouchableOpacity key={tab} accessibilityRole="tab" accessibilityState={{selected:active===tab}} onPress={() => setActive(tab)} style={styles.navItem}><View style={[styles.navMark,active===tab&&styles.navMarkActive]}/><Text numberOfLines={1} style={[styles.navText,active===tab&&styles.navTextActive]}>{tab}</Text></TouchableOpacity>)}</View>
-  </SafeAreaView>;
+  return (
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.logo}>HASTA <Text style={{ color: GREEN }}>PRODUCTION</Text></Text>
+          <Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text>
+        </View>
+        <View style={styles.headerBadge}><View style={styles.headerBadgeDot} /><Text style={styles.headerBadgeText}>STUDIO</Text></View>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {renderContent()}
+        <Text style={styles.footer}>© HASTA PRODUCTION · TOUS DROITS RÉSERVÉS</Text>
+      </ScrollView>
+
+      <View style={styles.nav}>
+        {tabs.map(tab => {
+          const selected = active === tab.label;
+          return (
+            <TouchableOpacity
+              key={tab.label}
+              accessibilityRole="tab"
+              accessibilityState={{ selected }}
+              accessibilityLabel={tab.label}
+              onPress={() => setActive(tab.label)}
+              activeOpacity={0.75}
+              style={styles.navItem}
+            >
+              <Text style={[styles.navIcon, selected && styles.navIconActive]}>{tab.icon}</Text>
+              <Text numberOfLines={1} style={[styles.navText, selected && styles.navTextActive]}>{tab.label}</Text>
+              <View style={[styles.navIndicator, selected && styles.navIndicatorActive]} />
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+    </SafeAreaView>
+  );
 }
 
-function SectionTitle({title,subtitle}:{title:string;subtitle:string}) { return <View style={styles.sectionTitle}><Text style={styles.sectionHeading}>{title}</Text><Text style={styles.muted}>{subtitle}</Text></View>; }
-function ServiceCard({item}:{item:{icon:string;title:string;detail:string}}) { return <View style={styles.card}><View style={styles.iconBox}><Text style={styles.icon}>{item.icon}</Text></View><Text style={styles.cardTitle}>{item.title}</Text><Text style={styles.muted}>{item.detail}</Text></View>; }
-
 const styles = StyleSheet.create({
-  safe:{flex:1,backgroundColor:'#090b0d'}, header:{height:68,paddingHorizontal:20,flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderBottomWidth:1,borderBottomColor:'#26302c'},logo:{fontSize:17,fontWeight:'900',color:'#f4f7f5',letterSpacing:.4},tagline:{fontSize:8,color:'#a5afaa',letterSpacing:2,marginTop:3},statusDot:{width:10,height:10,borderRadius:5,backgroundColor:GREEN},scroll:{padding:20,paddingBottom:30},hero:{backgroundColor:'#111817',borderWidth:1,borderColor:'#26302c',borderRadius:18,padding:22,marginBottom:25},kicker:{color:GREEN,fontSize:10,fontWeight:'800',letterSpacing:2},heroTitle:{fontSize:34,fontWeight:'900',color:'#fff',marginTop:15,letterSpacing:-1.4},heroSubtitle:{fontSize:18,color:'#e7eee9',fontWeight:'700',marginTop:8},body:{fontSize:14,color:'#a5afaa',lineHeight:22,marginTop:14,marginBottom:18},action:{backgroundColor:GREEN,borderRadius:9,minHeight:48,justifyContent:'center',alignItems:'center',paddingHorizontal:15,marginTop:10},actionSecondary:{backgroundColor:'transparent',borderWidth:1,borderColor:'#536159'},actionText:{color:'#07110a',fontWeight:'800',fontSize:14},actionTextSecondary:{color:'#f4f7f5'},brandLine:{height:3,flexDirection:'row',marginTop:25,borderRadius:2,overflow:'hidden'},greenLine:{flex:1,backgroundColor:GREEN},redLine:{width:'28%',backgroundColor:RED},sectionTitle:{marginTop:10,marginBottom:16},sectionHeading:{fontSize:24,fontWeight:'900',color:'#f4f7f5',marginBottom:5},card:{backgroundColor:'#111518',borderWidth:1,borderColor:'#26302c',borderRadius:13,padding:18,marginBottom:12},iconBox:{width:40,height:40,borderRadius:10,backgroundColor:'#35e87518',alignItems:'center',justifyContent:'center',marginBottom:12},icon:{color:GREEN,fontSize:20,fontWeight:'800'},cardTitle:{color:'#f4f7f5',fontSize:16,fontWeight:'800',marginBottom:6},muted:{color:'#a5afaa',fontSize:13,lineHeight:20},empty:{backgroundColor:'#111518',borderWidth:1,borderColor:'#26302c',borderRadius:14,padding:22,alignItems:'center'},emptyIcon:{fontSize:34,color:GREEN,marginBottom:12},link:{color:GREEN,fontSize:13,marginTop:8},nav:{height:67,backgroundColor:'#111518',borderTopWidth:1,borderTopColor:'#26302c',flexDirection:'row',justifyContent:'space-around',alignItems:'center',paddingHorizontal:4},navItem:{flex:1,alignItems:'center',justifyContent:'center',height:60,gap:6},navMark:{width:18,height:3,borderRadius:2,backgroundColor:'#46534b'},navMarkActive:{backgroundColor:GREEN,width:25},navText:{fontSize:9,color:'#a5afaa'},navTextActive:{color:GREEN,fontWeight:'800'},footer:{color:'#647169',textAlign:'center',fontSize:10,marginTop:20,marginBottom:8}
+  safe: { flex: 1, backgroundColor: BG },
+  header: { minHeight: 70, paddingHorizontal: 19, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  logo: { fontSize: 17, fontWeight: '900', color: '#f4f7f5', letterSpacing: 0.3 },
+  tagline: { fontSize: 8, color: '#9aa79e', letterSpacing: 2, marginTop: 4 },
+  headerBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: '#304238', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
+  headerBadgeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: GREEN },
+  headerBadgeText: { color: '#c7d2ca', fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
+  scroll: { padding: 18, paddingBottom: 28 },
+  hero: { backgroundColor: '#101914', borderWidth: 1, borderColor: '#2b3b30', borderRadius: 20, padding: 21, marginBottom: 17, overflow: 'hidden' },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: GREEN },
+  kicker: { color: GREEN, fontSize: 9, fontWeight: '900', letterSpacing: 2 },
+  heroTitle: { color: '#fff', fontSize: 42, fontWeight: '900', letterSpacing: -1.8, lineHeight: 45, marginTop: 23 },
+  heroTitleGreen: { color: GREEN, fontSize: 32, fontWeight: '900', letterSpacing: -1.2, lineHeight: 38 },
+  heroSubtitle: { color: '#e7eee9', fontSize: 17, fontWeight: '700', marginTop: 12 },
+  heroBody: { color: MUTED, fontSize: 13, lineHeight: 21, marginTop: 12, marginBottom: 10 },
+  action: { minHeight: 50, backgroundColor: GREEN, borderRadius: 10, paddingHorizontal: 15, marginTop: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  actionSecondary: { backgroundColor: '#151e18', borderWidth: 1, borderColor: '#3a4b3f' },
+  actionText: { color: '#07110a', fontSize: 13, fontWeight: '900' },
+  actionTextSecondary: { color: '#f0f5f1' },
+  actionArrow: { color: '#07110a', fontSize: 24, fontWeight: '500' },
+  textButton: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start', paddingHorizontal: 2, marginTop: 4 },
+  textButtonLabel: { color: '#d8e4dc', fontSize: 12, fontWeight: '700' },
+  brandLine: { height: 3, flexDirection: 'row', marginTop: 18, borderRadius: 3, overflow: 'hidden' },
+  greenLine: { flex: 1, backgroundColor: GREEN },
+  redLine: { width: '27%', backgroundColor: RED },
+  heroFoot: { color: '#829087', fontSize: 8, letterSpacing: 1.7, marginTop: 12 },
+  statsRow: { flexDirection: 'row', gap: 9, marginBottom: 26 },
+  statCard: { flex: 1, backgroundColor: PANEL, borderWidth: 1, borderColor: '#25332a', borderRadius: 12, paddingVertical: 13, alignItems: 'center' },
+  statNumber: { color: GREEN, fontSize: 22, fontWeight: '900' },
+  statLabel: { color: '#8d9b91', fontSize: 8, fontWeight: '800', letterSpacing: 1, marginTop: 3 },
+  sectionHeadingWrap: { flexDirection: 'row', alignItems: 'center', gap: 11, marginTop: 8, marginBottom: 15 },
+  sectionAccent: { width: 4, height: 36, borderRadius: 3, backgroundColor: GREEN },
+  sectionHeading: { color: '#f4f7f5', fontSize: 22, fontWeight: '900', marginBottom: 3 },
+  muted: { color: MUTED, fontSize: 12, lineHeight: 19 },
+  serviceCard: { backgroundColor: PANEL, borderWidth: 1, borderColor: '#25332a', borderRadius: 14, padding: 16, marginBottom: 11 },
+  serviceTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
+  iconBox: { width: 39, height: 39, borderRadius: 11, backgroundColor: '#1a3021', alignItems: 'center', justifyContent: 'center' },
+  serviceIcon: { color: GREEN, fontSize: 20, fontWeight: '900' },
+  serviceTag: { color: '#90a196', fontSize: 8, fontWeight: '900', letterSpacing: 1.5, borderWidth: 1, borderColor: '#34443a', borderRadius: 20, paddingHorizontal: 9, paddingVertical: 5 },
+  cardTitle: { color: '#f4f7f5', fontSize: 15, fontWeight: '900', marginBottom: 6 },
+  contactBanner: { backgroundColor: '#111b14', borderWidth: 1, borderColor: '#304534', borderRadius: 16, padding: 18, marginTop: 20 },
+  bannerEyebrow: { color: GREEN, fontSize: 9, fontWeight: '900', letterSpacing: 1.8, marginBottom: 8 },
+  bannerTitle: { color: '#fff', fontSize: 21, fontWeight: '900', marginBottom: 7 },
+  emptyPanel: { backgroundColor: PANEL, borderWidth: 1, borderColor: '#29382e', borderRadius: 16, padding: 23, alignItems: 'center', marginTop: 4 },
+  emptyIconBox: { width: 62, height: 62, borderRadius: 18, backgroundColor: '#1a3021', alignItems: 'center', justifyContent: 'center', marginBottom: 15 },
+  emptyIcon: { color: GREEN, fontSize: 30 },
+  note: { color: '#87948b', fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 13 },
+  accountCard: { backgroundColor: PANEL, borderWidth: 1, borderColor: '#29382e', borderRadius: 16, padding: 20, alignItems: 'center', marginBottom: 12 },
+  accountAvatar: { width: 58, height: 58, borderRadius: 18, backgroundColor: '#1b3423', borderWidth: 1, borderColor: '#3b6546', alignItems: 'center', justifyContent: 'center', marginBottom: 13 },
+  accountAvatarText: { color: GREEN, fontSize: 29, fontWeight: '900' },
+  version: { color: '#718077', textAlign: 'center', fontSize: 9, letterSpacing: 1.4, marginTop: 18 },
+  nav: { minHeight: 72, backgroundColor: '#101612', borderTopWidth: 1, borderTopColor: '#253229', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingHorizontal: 3, paddingTop: 5, paddingBottom: 4 },
+  navItem: { flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 2 },
+  navIcon: { color: '#78877d', fontSize: 19, height: 23 },
+  navIconActive: { color: GREEN },
+  navText: { color: '#89968d', fontSize: 9, fontWeight: '600' },
+  navTextActive: { color: GREEN, fontWeight: '900' },
+  navIndicator: { width: 15, height: 2, borderRadius: 2, backgroundColor: 'transparent', marginTop: 2 },
+  navIndicatorActive: { width: 24, backgroundColor: GREEN },
+  footer: { color: '#66746b', textAlign: 'center', fontSize: 8, letterSpacing: 1, marginTop: 23, marginBottom: 8 },
 });
