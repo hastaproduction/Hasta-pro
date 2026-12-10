@@ -116,7 +116,6 @@ function BrandLine() {
 export default function App() {
   const [active, setActive] = useState<Tab>('Accueil');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [desktopMode, setDesktopMode] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [authName, setAuthName] = useState('');
@@ -381,11 +380,11 @@ export default function App() {
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={BG} />
-      <View style={[styles.header, desktopMode && styles.desktopHeader]}>
+      <View style={styles.header}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ouvrir le menu" onPress={() => setMenuOpen(true)} style={styles.menuTrigger}>
           <Text style={styles.menuTriggerIcon}>☰</Text>
         </TouchableOpacity>
-        <View style={[styles.headerBrand, desktopMode && styles.desktopHeaderBrand]}>
+        <View style={styles.headerBrand}>
           <Text style={styles.logo}>HASTA <Text style={{ color: GREEN }}>PRODUCTION</Text></Text>
           <Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text>
         </View>
@@ -399,12 +398,10 @@ export default function App() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={desktopMode} nestedScrollEnabled contentContainerStyle={desktopMode ? styles.desktopCanvasContent : styles.mobileCanvasContent}>
-          <View style={[styles.canvas, desktopMode && styles.desktopCanvas]}>
-            {renderContent()}
-            <Text style={styles.footer}>© HASTA PRODUCTION · TOUS DROITS RÉSERVÉS</Text>
-          </View>
-        </ScrollView>
+        <View style={styles.canvas}>
+          {renderContent()}
+          <Text style={styles.footer}>© HASTA PRODUCTION · TOUS DROITS RÉSERVÉS</Text>
+        </View>
       </ScrollView>
 
       {menuOpen && (
@@ -434,10 +431,6 @@ export default function App() {
               );
             })}
             <View style={styles.drawerDivider} />
-            <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: desktopMode }} style={[styles.drawerItem, desktopMode && styles.drawerItemActive]} onPress={() => { setDesktopMode(value => !value); setMenuOpen(false); }}>
-              <Text style={[styles.drawerItemIcon, desktopMode && styles.drawerItemTextActive]}>{desktopMode ? '▣' : '▤'}</Text>
-              <Text style={[styles.drawerItemText, desktopMode && styles.drawerItemTextActive]}>{desktopMode ? 'Revenir en version mobile' : 'Version ordinateur'}</Text>
-            </TouchableOpacity>
             <TouchableOpacity style={styles.drawerItem} onPress={() => { setMenuOpen(false); openExternal(WHATSAPP); }}>
               <Text style={styles.drawerItemIcon}>?</Text>
               <Text style={styles.drawerItemText}>Assistance</Text>
@@ -456,13 +449,11 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BG },
-  header: { minHeight: 94, paddingHorizontal: 16, paddingTop: 21, paddingBottom: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
-  desktopHeader: { minHeight: 108, paddingTop: 27, paddingHorizontal: 22 },
-  desktopHeaderBrand: { marginLeft: 8 },
-  menuTrigger: { width: 38, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
+  header: { minHeight: 94, paddingHorizontal: 11, paddingTop: 12, paddingBottom: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  menuTrigger: { width: 38, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: 5 },
   menuTriggerIcon: { color: '#f4f7f5', fontSize: 25, fontWeight: '500' },
   headerBrand: { flex: 1 },
-  drawerLayer: { position: 'absolute', top: 94, left: 0, right: 0, bottom: 0, zIndex: 50, flexDirection: 'row' },
+  drawerLayer: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 50, flexDirection: 'row' },
   drawerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.72)' },
   drawer: { width: 276, maxWidth: '84%', backgroundColor: '#050706', borderRightWidth: 1, borderRightColor: '#26352b', paddingHorizontal: 15, paddingTop: 22, paddingBottom: 18 },
   drawerBrandBlock: { alignItems: 'center', paddingVertical: 12, marginBottom: 20, borderBottomWidth: 1, borderBottomColor: '#202b24' },
@@ -479,10 +470,10 @@ const styles = StyleSheet.create({
   drawerFooter: { marginTop: 'auto', padding: 12, borderWidth: 1, borderColor: '#26352b', borderRadius: 10 },
   drawerFooterText: { color: GREEN, fontSize: 10, fontWeight: '900', letterSpacing: 1.2 },
   drawerFooterSub: { color: '#9aa79e', fontSize: 10, marginTop: 5 },
-  logo: { fontSize: 17, fontWeight: '900', color: '#f4f7f5', letterSpacing: 0.3 },
-  tagline: { fontSize: 8, color: '#9aa79e', letterSpacing: 2, marginTop: 4 },
-  headerBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: '#304238', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
-  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  logo: { fontSize: 14, fontWeight: '900', color: '#f4f7f5', letterSpacing: 0.3 },
+  tagline: { fontSize: 7, color: '#9aa79e', letterSpacing: 1.2, marginTop: 4 },
+  headerBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: '#304238', borderRadius: 20, paddingHorizontal: 7, paddingVertical: 7 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   notificationButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', position: 'relative' },
   notificationIcon: { color: '#f4f7f5', fontSize: 23 },
   notificationBadge: { position: 'absolute', top: 0, right: 0, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: RED, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
@@ -491,8 +482,8 @@ const styles = StyleSheet.create({
   dashboardHeroImage: { opacity: 0.58 },
   dashboardHeroShade: { flex: 1, minHeight: 218, justifyContent: 'center', padding: 18, backgroundColor: 'rgba(0,0,0,0.48)' },
   dashboardEyebrow: { color: GREEN, fontSize: 9, fontWeight: '900', letterSpacing: 2, marginBottom: 8 },
-  dashboardWelcome: { color: '#fff', fontSize: 27, fontWeight: '800' },
-  dashboardBrand: { color: GREEN, fontSize: 23, fontWeight: '900', marginTop: 1 },
+  dashboardWelcome: { color: '#fff', fontSize: 24, fontWeight: '800' },
+  dashboardBrand: { color: GREEN, fontSize: 20, fontWeight: '900', marginTop: 1 },
   dashboardSubtitle: { color: '#e1e8e3', fontSize: 12, lineHeight: 19, marginTop: 9, maxWidth: 280 },
   dashboardStats: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 9, marginBottom: 22 },
   dashboardStat: { width: '48.5%', minHeight: 105, backgroundColor: 'rgba(8,11,9,0.94)', borderWidth: 1, borderColor: '#29352d', borderRadius: 12, padding: 12, justifyContent: 'center' },
@@ -519,12 +510,10 @@ const styles = StyleSheet.create({
   dashboardQuickLink: { color: '#cbd8cf', fontSize: 11, fontWeight: '700' },
 
   headerBadgeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: GREEN },
-  headerBadgeText: { color: '#c7d2ca', fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
+  headerBadgeText: { color: '#c7d2ca', fontSize: 8, fontWeight: '800', letterSpacing: 1.2 },
   scroll: { paddingBottom: 28 },
   mobileCanvasContent: { flexGrow: 1 },
-  desktopCanvasContent: { minWidth: 1000 },
-  canvas: { width: '100%', padding: 18 },
-  desktopCanvas: { width: 1000, paddingHorizontal: 28, paddingTop: 24, paddingBottom: 30 },
+  canvas: { width: '100%', paddingHorizontal: 14, paddingTop: 16, paddingBottom: 24, alignSelf: 'stretch' },
   hero: { backgroundColor: '#101914', borderWidth: 1, borderColor: '#2b3b30', borderRadius: 20, padding: 21, marginBottom: 17, overflow: 'hidden' },
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: GREEN },
