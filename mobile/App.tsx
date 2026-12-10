@@ -424,6 +424,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      {/* Fond global partagé ; la photo de bienvenue ci-dessous reste indépendante. */}
       <ImageBackground
         source={{ uri: 'https://raw.githubusercontent.com/hastaproduction/Hasta-pro/main/images/fondo-hasta-global.webp' }}
         style={styles.globalBackground}
