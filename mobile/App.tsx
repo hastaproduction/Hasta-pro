@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Alert,
   Image,
+  ImageBackground,
   Linking,
   SafeAreaView,
   ScrollView,
@@ -188,46 +189,64 @@ export default function App() {
 
   const renderContent = () => {
     if (active === 'Accueil') {
+      const completed = orders.filter((item: any) => /termin|livr/i.test(String(item.status || ''))).length;
+      const inProgress = orders.filter((item: any) => /cours|traitement|reçue|reçue/i.test(String(item.status || ''))).length;
+      const cancelled = orders.filter((item: any) => /annul/i.test(String(item.status || ''))).length;
+      const recentOrders = orders.slice(0, 4);
       return (
         <>
-          <View style={styles.hero}>
-            <View style={styles.heroTop}>
-              <View style={styles.liveDot} />
-              <Text style={styles.kicker}>STUDIO CRÉATIF • MALI</Text>
+          <ImageBackground
+            source={{ uri: 'https://raw.githubusercontent.com/hastaproduction/Hasta-pro/main/images/fondo-hasta.jpg' }}
+            style={styles.dashboardHero}
+            imageStyle={styles.dashboardHeroImage}
+          >
+            <View style={styles.dashboardHeroShade}>
+              <Text style={styles.dashboardEyebrow}>ESPACE CLIENT</Text>
+              <Text style={styles.dashboardWelcome}>Bienvenue,</Text>
+              <Text style={styles.dashboardBrand}>HASTA PRODUCTION</Text>
+              <Text style={styles.dashboardSubtitle}>Gérez vos commandes et suivez vos projets en toute simplicité.</Text>
+              {!user && <ActionButton label="Me connecter à mon compte" onPress={() => setActive('Compte')} />}
             </View>
-            <Text style={styles.heroTitle}>HASTA</Text>
-            <Text style={styles.heroTitleGreen}>PRODUCTION</Text>
-            <Text style={styles.heroSubtitle}>La passion de la créativité.</Text>
-            <Text style={styles.heroBody}>
-              Transformons vos idées en créations visuelles, audiovisuelles et numériques qui marquent les esprits.
-            </Text>
-            <ActionButton label="Découvrir nos services" onPress={() => setActive('Services')} />
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={() => setActive('Galerie')}
-              style={styles.textButton}
-            >
-              <Text style={styles.textButtonLabel}>Explorer nos réalisations  →</Text>
-            </TouchableOpacity>
-            <BrandLine />
-            <Text style={styles.heroFoot}>CRÉATIVITÉ · QUALITÉ · INNOVATION</Text>
+          </ImageBackground>
+
+          <View style={styles.dashboardStats}>
+            <View style={styles.dashboardStat}><Text style={styles.dashboardStatIcon}>▣</Text><Text style={styles.dashboardStatNumber}>{orders.length}</Text><Text style={styles.dashboardStatLabel}>Total commandes</Text></View>
+            <View style={styles.dashboardStat}><Text style={[styles.dashboardStatIcon, { color: '#f5c542' }]}>◷</Text><Text style={styles.dashboardStatNumber}>{inProgress}</Text><Text style={styles.dashboardStatLabel}>En cours</Text></View>
+            <View style={styles.dashboardStat}><Text style={styles.dashboardStatIcon}>✓</Text><Text style={styles.dashboardStatNumber}>{completed}</Text><Text style={styles.dashboardStatLabel}>Terminées</Text></View>
+            <View style={styles.dashboardStat}><Text style={[styles.dashboardStatIcon, { color: RED }]}>×</Text><Text style={styles.dashboardStatNumber}>{cancelled}</Text><Text style={styles.dashboardStatLabel}>Annulées</Text></View>
           </View>
 
-          <View style={styles.statsRow}>
-            <View style={styles.statCard}><Text style={styles.statNumber}>05</Text><Text style={styles.statLabel}>DOMAINES</Text></View>
-            <View style={styles.statCard}><Text style={styles.statNumber}>∞</Text><Text style={styles.statLabel}>IDÉES</Text></View>
-            <View style={styles.statCard}><Text style={styles.statNumber}>223</Text><Text style={styles.statLabel}>MALI</Text></View>
+          <View style={styles.dashboardSectionHeader}>
+            <View><Text style={styles.dashboardSectionTitle}>Commandes récentes</Text><Text style={styles.muted}>Suivez l'évolution de vos projets.</Text></View>
+            <TouchableOpacity onPress={() => setActive('Commandes')} style={styles.viewAllButton}><Text style={styles.viewAllText}>Voir tout  ›</Text></TouchableOpacity>
           </View>
+          {!user ? (
+            <View style={styles.dashboardEmpty}><Text style={styles.muted}>Connectez-vous pour consulter vos commandes et leur avancement.</Text></View>
+          ) : recentOrders.length ? recentOrders.map((item: any, index: number) => {
+            const status = String(item.status || 'Reçue');
+            const statusColor = /annul/i.test(status) ? RED : /termin|livr/i.test(status) ? GREEN : '#f5c542';
+            return (
+              <TouchableOpacity key={item.id} style={styles.recentOrder} onPress={() => setActive('Commandes')} activeOpacity={0.8}>
+                <View style={styles.recentOrderIcon}><Text style={styles.recentOrderIconText}>{index % 2 === 0 ? '▣' : '▤'}</Text></View>
+                <View style={styles.recentOrderInfo}>
+                  <Text style={styles.recentOrderTitle} numberOfLines={1}>{item.service || 'Commande'}</Text>
+                  <Text style={styles.recentOrderDescription} numberOfLines={1}>{item.description || 'Projet HASTA PRODUCTION'}</Text>
+                  <Text style={styles.recentOrderDate}>{item.createdAt ? new Date(item.createdAt).toLocaleDateString('fr-FR') : 'Date non précisée'}</Text>
+                </View>
+                <View style={[styles.statusPill, { borderColor: statusColor }]}><Text style={[styles.statusPillText, { color: statusColor }]}>{status}</Text></View>
+              </TouchableOpacity>
+            );
+          }) : <View style={styles.dashboardEmpty}><Text style={styles.muted}>Aucune commande pour le moment.</Text><ActionButton label="Créer une commande" onPress={() => setActive('Commandes')} /></View>}
 
-          <SectionHeading title="Nos expertises" subtitle="Un seul studio, plusieurs façons de créer." />
-          {services.slice(0, 3).map(item => <ServiceCard key={item.title} item={item} />)}
-          <ActionButton label="Voir tous les services" secondary onPress={() => setActive('Services')} />
-
-          <View style={styles.contactBanner}>
-            <Text style={styles.bannerEyebrow}>UN PROJET EN TÊTE ?</Text>
-            <Text style={styles.bannerTitle}>Parlons de votre idée.</Text>
-            <Text style={styles.muted}>Contactez notre équipe pour discuter de votre prochaine création.</Text>
-            <ActionButton label="Nous contacter sur WhatsApp" onPress={() => openExternal(WHATSAPP)} />
+          <View style={styles.dashboardHelp}>
+            <Text style={styles.dashboardHelpTitle}>Besoin d'aide ?</Text>
+            <Text style={styles.muted}>Notre équipe est là pour vous accompagner.</Text>
+            <ActionButton label="Nous contacter" onPress={() => openExternal(WHATSAPP)} secondary />
+          </View>
+          <View style={styles.dashboardQuickLinks}>
+            <TouchableOpacity onPress={() => setActive('Services')}><Text style={styles.dashboardQuickLink}>Nos services  →</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => setActive('Galerie')}><Text style={styles.dashboardQuickLink}>Notre galerie  →</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => setActive('Compte')}><Text style={styles.dashboardQuickLink}>Mon compte  →</Text></TouchableOpacity>
           </View>
         </>
       );
@@ -365,7 +384,13 @@ export default function App() {
           <Text style={styles.logo}>HASTA <Text style={{ color: GREEN }}>PRODUCTION</Text></Text>
           <Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text>
         </View>
-        <View style={styles.headerBadge}><View style={styles.headerBadgeDot} /><Text style={styles.headerBadgeText}>STUDIO</Text></View>
+        <View style={styles.headerActions}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => setActive('Compte')} style={styles.notificationButton}>
+            <Text style={styles.notificationIcon}>♧</Text>
+            {notifications.filter((item: any) => !item.read).length > 0 && <View style={styles.notificationBadge}><Text style={styles.notificationBadgeText}>{notifications.filter((item: any) => !item.read).length}</Text></View>}
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => setActive('Compte')} style={styles.headerBadge}><Text style={styles.headerBadgeText}>{user ? 'MON COMPTE' : 'CONNEXION'}  ⌄</Text></TouchableOpacity>
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -403,6 +428,42 @@ const styles = StyleSheet.create({
   logo: { fontSize: 17, fontWeight: '900', color: '#f4f7f5', letterSpacing: 0.3 },
   tagline: { fontSize: 8, color: '#9aa79e', letterSpacing: 2, marginTop: 4 },
   headerBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: '#304238', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  notificationButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', position: 'relative' },
+  notificationIcon: { color: '#f4f7f5', fontSize: 23 },
+  notificationBadge: { position: 'absolute', top: 0, right: 0, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: RED, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
+  notificationBadgeText: { color: '#fff', fontSize: 9, fontWeight: '900' },
+  dashboardHero: { minHeight: 218, borderRadius: 14, overflow: 'hidden', marginBottom: 14, backgroundColor: '#111815' },
+  dashboardHeroImage: { opacity: 0.58 },
+  dashboardHeroShade: { flex: 1, minHeight: 218, justifyContent: 'center', padding: 18, backgroundColor: 'rgba(0,0,0,0.48)' },
+  dashboardEyebrow: { color: GREEN, fontSize: 9, fontWeight: '900', letterSpacing: 2, marginBottom: 8 },
+  dashboardWelcome: { color: '#fff', fontSize: 27, fontWeight: '800' },
+  dashboardBrand: { color: GREEN, fontSize: 23, fontWeight: '900', marginTop: 1 },
+  dashboardSubtitle: { color: '#e1e8e3', fontSize: 12, lineHeight: 19, marginTop: 9, maxWidth: 280 },
+  dashboardStats: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 9, marginBottom: 22 },
+  dashboardStat: { width: '48.5%', minHeight: 105, backgroundColor: 'rgba(8,11,9,0.94)', borderWidth: 1, borderColor: '#29352d', borderRadius: 12, padding: 12, justifyContent: 'center' },
+  dashboardStatIcon: { color: GREEN, fontSize: 19, fontWeight: '900' },
+  dashboardStatNumber: { color: '#fff', fontSize: 25, fontWeight: '900', marginTop: 2 },
+  dashboardStatLabel: { color: '#c2cbc5', fontSize: 10, marginTop: 2 },
+  dashboardSectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, gap: 8 },
+  dashboardSectionTitle: { color: '#f4f7f5', fontSize: 18, fontWeight: '900', marginBottom: 3 },
+  viewAllButton: { borderWidth: 1, borderColor: '#3b463e', borderRadius: 9, paddingHorizontal: 11, paddingVertical: 9 },
+  viewAllText: { color: '#f2f5f3', fontSize: 10, fontWeight: '700' },
+  recentOrder: { minHeight: 84, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(8,11,9,0.94)', borderWidth: 1, borderColor: '#29352d', borderRadius: 12, padding: 11, marginBottom: 9, gap: 10 },
+  recentOrderIcon: { width: 42, height: 42, borderRadius: 11, backgroundColor: '#10251a', borderWidth: 1, borderColor: '#235035', alignItems: 'center', justifyContent: 'center' },
+  recentOrderIconText: { color: GREEN, fontSize: 20 },
+  recentOrderInfo: { flex: 1 },
+  recentOrderTitle: { color: '#f4f7f5', fontSize: 12, fontWeight: '800' },
+  recentOrderDescription: { color: '#c1cbc4', fontSize: 10, marginTop: 4 },
+  recentOrderDate: { color: '#839087', fontSize: 9, marginTop: 4 },
+  statusPill: { borderWidth: 1, borderRadius: 7, paddingHorizontal: 7, paddingVertical: 5, maxWidth: 86 },
+  statusPillText: { fontSize: 9, fontWeight: '800' },
+  dashboardEmpty: { backgroundColor: 'rgba(8,11,9,0.94)', borderWidth: 1, borderColor: '#29352d', borderRadius: 12, padding: 16, marginBottom: 12 },
+  dashboardHelp: { backgroundColor: 'rgba(8,11,9,0.94)', borderWidth: 1, borderColor: '#29352d', borderRadius: 13, padding: 15, marginTop: 13 },
+  dashboardHelpTitle: { color: GREEN, fontSize: 14, fontWeight: '900', marginBottom: 5 },
+  dashboardQuickLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginTop: 16, marginBottom: 5 },
+  dashboardQuickLink: { color: '#cbd8cf', fontSize: 11, fontWeight: '700' },
+
   headerBadgeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: GREEN },
   headerBadgeText: { color: '#c7d2ca', fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
   scroll: { padding: 18, paddingBottom: 28 },
