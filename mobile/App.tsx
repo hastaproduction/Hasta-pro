@@ -116,6 +116,7 @@ function BrandLine() {
 export default function App() {
   const [active, setActive] = useState<Tab>('Accueil');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [desktopMode, setDesktopMode] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [authName, setAuthName] = useState('');
@@ -380,11 +381,11 @@ export default function App() {
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={BG} />
-      <View style={styles.header}>
+      <View style={[styles.header, desktopMode && styles.desktopHeader]}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ouvrir le menu" onPress={() => setMenuOpen(true)} style={styles.menuTrigger}>
           <Text style={styles.menuTriggerIcon}>☰</Text>
         </TouchableOpacity>
-        <View style={styles.headerBrand}>
+        <View style={[styles.headerBrand, desktopMode && styles.desktopHeaderBrand]}>
           <Text style={styles.logo}>HASTA <Text style={{ color: GREEN }}>PRODUCTION</Text></Text>
           <Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text>
         </View>
@@ -398,8 +399,12 @@ export default function App() {
       </View>
 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        {renderContent()}
-        <Text style={styles.footer}>© HASTA PRODUCTION · TOUS DROITS RÉSERVÉS</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={desktopMode} nestedScrollEnabled contentContainerStyle={desktopMode ? styles.desktopCanvasContent : styles.mobileCanvasContent}>
+          <View style={[styles.canvas, desktopMode && styles.desktopCanvas]}>
+            {renderContent()}
+            <Text style={styles.footer}>© HASTA PRODUCTION · TOUS DROITS RÉSERVÉS</Text>
+          </View>
+        </ScrollView>
       </ScrollView>
 
       {menuOpen && (
@@ -429,6 +434,10 @@ export default function App() {
               );
             })}
             <View style={styles.drawerDivider} />
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: desktopMode }} style={[styles.drawerItem, desktopMode && styles.drawerItemActive]} onPress={() => { setDesktopMode(value => !value); setMenuOpen(false); }}>
+              <Text style={[styles.drawerItemIcon, desktopMode && styles.drawerItemTextActive]}>{desktopMode ? '▣' : '▤'}</Text>
+              <Text style={[styles.drawerItemText, desktopMode && styles.drawerItemTextActive]}>{desktopMode ? 'Revenir en version mobile' : 'Version ordinateur'}</Text>
+            </TouchableOpacity>
             <TouchableOpacity style={styles.drawerItem} onPress={() => { setMenuOpen(false); openExternal(WHATSAPP); }}>
               <Text style={styles.drawerItemIcon}>?</Text>
               <Text style={styles.drawerItemText}>Assistance</Text>
@@ -448,6 +457,8 @@ export default function App() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BG },
   header: { minHeight: 94, paddingHorizontal: 16, paddingTop: 21, paddingBottom: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  desktopHeader: { minHeight: 108, paddingTop: 27, paddingHorizontal: 22 },
+  desktopHeaderBrand: { marginLeft: 8 },
   menuTrigger: { width: 38, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
   menuTriggerIcon: { color: '#f4f7f5', fontSize: 25, fontWeight: '500' },
   headerBrand: { flex: 1 },
@@ -509,7 +520,11 @@ const styles = StyleSheet.create({
 
   headerBadgeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: GREEN },
   headerBadgeText: { color: '#c7d2ca', fontSize: 9, fontWeight: '800', letterSpacing: 1.2 },
-  scroll: { padding: 18, paddingBottom: 28 },
+  scroll: { paddingBottom: 28 },
+  mobileCanvasContent: { flexGrow: 1 },
+  desktopCanvasContent: { minWidth: 1000 },
+  canvas: { width: '100%', padding: 18 },
+  desktopCanvas: { width: 1000, paddingHorizontal: 28, paddingTop: 24, paddingBottom: 30 },
   hero: { backgroundColor: '#101914', borderWidth: 1, borderColor: '#2b3b30', borderRadius: 20, padding: 21, marginBottom: 17, overflow: 'hidden' },
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: GREEN },
