@@ -220,10 +220,10 @@ export default function App() {
           >
             <View style={styles.dashboardHeroShade}>
               <Text style={styles.dashboardEyebrow}>ESPACE CLIENT</Text>
-              <Text style={styles.dashboardWelcome}>Bienvenue,</Text>
+              <Text style={styles.dashboardWelcome}>{user?.displayName ? `Bonjour, ${user.displayName.split(' ')[0]}` : 'Bienvenue,'}</Text>
               <Text style={styles.dashboardBrand}>HASTA PRODUCTION</Text>
               <Text style={styles.dashboardSubtitle}>Gérez vos commandes et suivez vos projets en toute simplicité.</Text>
-              {!user && <ActionButton label="Me connecter à mon compte" onPress={() => setActive('Compte')} />}
+              <ActionButton label={user ? 'Passer une commande' : 'Me connecter à mon compte'} onPress={() => setActive(user ? 'Commandes' : 'Compte')} />
             </View>
           </ImageBackground>
 
