@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Alert,
+  Image,
   Linking,
   SafeAreaView,
   ScrollView,
@@ -15,7 +16,7 @@ import { auth, db } from './firebase';
 import { onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, User } from 'firebase/auth';
 import { doc, setDoc, collection, query, where, onSnapshot, addDoc } from 'firebase/firestore';
 
-type Tab = 'Accueil' | 'Services' | 'Portfolio' | 'Commandes' | 'Compte';
+type Tab = 'Accueil' | 'Services' | 'Galerie' | 'Commandes' | 'Compte';
 
 const GREEN = '#35e875';
 const RED = '#f04444';
@@ -30,10 +31,19 @@ const EMAIL = 'mailto:hastaproduction223@gmail.com';
 const tabs: { label: Tab; icon: string }[] = [
   { label: 'Accueil', icon: '⌂' },
   { label: 'Services', icon: '✦' },
-  { label: 'Portfolio', icon: '▧' },
+  { label: 'Galerie', icon: '▧' },
   { label: 'Commandes', icon: '◷' },
   { label: 'Compte', icon: '◉' },
 ];
+
+const gallery = [
+  { title: 'Design graphique', image: 'realisation-design.jpg', description: 'Affiches et créations visuelles.' },
+  { title: 'Intelligence artificielle', image: 'realisation-ia.jpg', description: 'Créations visuelles assistées par IA.' },
+  { title: 'Création de logos', image: 'realisation-logo.jpg', description: 'Identités et signatures visuelles.' },
+  { title: 'Création musicale', image: 'realisation-musique.jpg', description: 'Projets et créations musicales.' },
+  { title: 'Sites web', image: 'realisation-site.jpg', description: 'Conceptions web et projets numériques.' },
+  { title: 'Vidéos publicitaires', image: 'realisation-video.jpg', description: 'Aperçus de productions vidéo.' },
+].map(item => ({ ...item, uri: `https://raw.githubusercontent.com/hastaproduction/Hasta-pro/main/images/${item.image}` }));
 
 const services = [
   { icon: '✦', title: 'Design graphique', detail: 'Affiches, flyers, logos et identités visuelles.', tag: 'DESIGN' },
@@ -194,7 +204,7 @@ export default function App() {
             <ActionButton label="Découvrir nos services" onPress={() => setActive('Services')} />
             <TouchableOpacity
               accessibilityRole="button"
-              onPress={() => setActive('Portfolio')}
+              onPress={() => setActive('Galerie')}
               style={styles.textButton}
             >
               <Text style={styles.textButtonLabel}>Explorer nos réalisations  →</Text>
@@ -238,18 +248,27 @@ export default function App() {
       );
     }
 
-    if (active === 'Portfolio') {
+    if (active === 'Galerie') {
       return (
         <>
-          <SectionHeading title="Nos réalisations" subtitle="Un aperçu de l’univers créatif HASTA PRODUCTION." />
-          <View style={styles.emptyPanel}>
-            <View style={styles.emptyIconBox}><Text style={styles.emptyIcon}>▧</Text></View>
-            <Text style={styles.cardTitle}>La galerie arrive bientôt</Text>
-            <Text style={[styles.muted, { textAlign: 'center' }]}>
-              Les affiches, vidéos, créations musicales et projets web seront présentés ici.
-            </Text>
-            <ActionButton label="Visiter notre site web" onPress={() => openExternal(WEBSITE)} />
+          <SectionHeading title="Nos réalisations" subtitle="Découvrez les créations de HASTA PRODUCTION." />
+          <View style={styles.galleryGrid}>
+            {gallery.map(item => (
+              <View key={item.title} style={styles.galleryCard}>
+                <Image
+                  source={{ uri: item.uri }}
+                  style={styles.galleryImage}
+                  resizeMode="cover"
+                  accessibilityLabel={item.title}
+                />
+                <View style={styles.galleryCaption}>
+                  <Text style={styles.galleryTitle}>{item.title}</Text>
+                  <Text style={styles.muted}>{item.description}</Text>
+                </View>
+              </View>
+            ))}
           </View>
+          <Text style={styles.galleryFoot}>D’AUTRES RÉALISATIONS ARRIVERONT BIENTÔT</Text>
         </>
       );
     }
@@ -423,6 +442,12 @@ const styles = StyleSheet.create({
   contactBanner: { backgroundColor: '#111b14', borderWidth: 1, borderColor: '#304534', borderRadius: 16, padding: 18, marginTop: 20 },
   bannerEyebrow: { color: GREEN, fontSize: 9, fontWeight: '900', letterSpacing: 1.8, marginBottom: 8 },
   bannerTitle: { color: '#fff', fontSize: 21, fontWeight: '900', marginBottom: 7 },
+  galleryGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10 },
+  galleryCard: { width: '48%', backgroundColor: PANEL, borderWidth: 1, borderColor: '#29382e', borderRadius: 13, overflow: 'hidden', marginBottom: 3 },
+  galleryImage: { width: '100%', height: 138, backgroundColor: '#18221b' },
+  galleryCaption: { padding: 10 },
+  galleryTitle: { color: '#f4f7f5', fontSize: 12, fontWeight: '900', marginBottom: 4 },
+  galleryFoot: { color: '#829087', fontSize: 9, textAlign: 'center', letterSpacing: 1.2, marginTop: 16, marginBottom: 8 },
   emptyPanel: { backgroundColor: PANEL, borderWidth: 1, borderColor: '#29382e', borderRadius: 16, padding: 23, alignItems: 'center', marginTop: 4 },
   emptyIconBox: { width: 62, height: 62, borderRadius: 18, backgroundColor: '#1a3021', alignItems: 'center', justifyContent: 'center', marginBottom: 15 },
   emptyIcon: { color: GREEN, fontSize: 30 },
