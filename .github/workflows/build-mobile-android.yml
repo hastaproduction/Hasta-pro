@@ -70,3 +70,4 @@ jobs:
           retention-days: 30
 
 # Rebuild requested after the navigation drawer animation update.
+# Rebuild requested for the dashboard welcome update.
