@@ -115,6 +115,7 @@ function BrandLine() {
 
 export default function App() {
   const [active, setActive] = useState<Tab>('Accueil');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [authName, setAuthName] = useState('');
@@ -380,7 +381,10 @@ export default function App() {
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={BG} />
       <View style={styles.header}>
-        <View>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ouvrir le menu" onPress={() => setMenuOpen(true)} style={styles.menuTrigger}>
+          <Text style={styles.menuTriggerIcon}>☰</Text>
+        </TouchableOpacity>
+        <View style={styles.headerBrand}>
           <Text style={styles.logo}>HASTA <Text style={{ color: GREEN }}>PRODUCTION</Text></Text>
           <Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text>
         </View>
@@ -398,33 +402,72 @@ export default function App() {
         <Text style={styles.footer}>© HASTA PRODUCTION · TOUS DROITS RÉSERVÉS</Text>
       </ScrollView>
 
-      <View style={styles.nav}>
-        {tabs.map(tab => {
-          const selected = active === tab.label;
-          return (
-            <TouchableOpacity
-              key={tab.label}
-              accessibilityRole="tab"
-              accessibilityState={{ selected }}
-              accessibilityLabel={tab.label}
-              onPress={() => setActive(tab.label)}
-              activeOpacity={0.75}
-              style={styles.navItem}
-            >
-              <Text style={[styles.navIcon, selected && styles.navIconActive]}>{tab.icon}</Text>
-              <Text numberOfLines={1} style={[styles.navText, selected && styles.navTextActive]}>{tab.label}</Text>
-              <View style={[styles.navIndicator, selected && styles.navIndicatorActive]} />
+      {menuOpen && (
+        <View style={styles.drawerLayer}>
+          <TouchableOpacity style={styles.drawerBackdrop} activeOpacity={1} onPress={() => setMenuOpen(false)} />
+          <View style={styles.drawer}>
+            <View style={styles.drawerBrandBlock}>
+              <Text style={styles.drawerLogo}>H<Text style={{ color: RED }}>P</Text></Text>
+              <Text style={styles.drawerBrandName}>HASTA</Text>
+              <Text style={styles.drawerBrandSub}>PRODUCTION</Text>
+            </View>
+            <Text style={styles.drawerCaption}>MENU DE NAVIGATION</Text>
+            {tabs.map(tab => {
+              const selected = active === tab.label;
+              return (
+                <TouchableOpacity
+                  key={tab.label}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  onPress={() => { setActive(tab.label); setMenuOpen(false); }}
+                  activeOpacity={0.8}
+                  style={[styles.drawerItem, selected && styles.drawerItemActive]}
+                >
+                  <Text style={[styles.drawerItemIcon, selected && styles.drawerItemTextActive]}>{tab.icon}</Text>
+                  <Text style={[styles.drawerItemText, selected && styles.drawerItemTextActive]}>{tab.label === 'Accueil' ? 'Tableau de bord' : tab.label}</Text>
+                </TouchableOpacity>
+              );
+            })}
+            <View style={styles.drawerDivider} />
+            <TouchableOpacity style={styles.drawerItem} onPress={() => { setMenuOpen(false); openExternal(WHATSAPP); }}>
+              <Text style={styles.drawerItemIcon}>?</Text>
+              <Text style={styles.drawerItemText}>Assistance</Text>
             </TouchableOpacity>
-          );
-        })}
-      </View>
+            <TouchableOpacity style={styles.drawerItem} onPress={() => { setMenuOpen(false); if (user) signOut(auth); else setActive('Compte'); }}>
+              <Text style={styles.drawerItemIcon}>↪</Text>
+              <Text style={styles.drawerItemText}>{user ? 'Déconnexion' : 'Connexion'}</Text>
+            </TouchableOpacity>
+            <View style={styles.drawerFooter}><Text style={styles.drawerFooterText}>HASTA PRODUCTION</Text><Text style={styles.drawerFooterSub}>La passion de la créativité</Text></View>
+          </View>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BG },
-  header: { minHeight: 84, paddingHorizontal: 19, paddingTop: 12, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  header: { minHeight: 94, paddingHorizontal: 16, paddingTop: 21, paddingBottom: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  menuTrigger: { width: 38, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
+  menuTriggerIcon: { color: '#f4f7f5', fontSize: 25, fontWeight: '500' },
+  headerBrand: { flex: 1 },
+  drawerLayer: { position: 'absolute', top: 94, left: 0, right: 0, bottom: 0, zIndex: 50, flexDirection: 'row' },
+  drawerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.72)' },
+  drawer: { width: 276, maxWidth: '84%', backgroundColor: '#050706', borderRightWidth: 1, borderRightColor: '#26352b', paddingHorizontal: 15, paddingTop: 22, paddingBottom: 18 },
+  drawerBrandBlock: { alignItems: 'center', paddingVertical: 12, marginBottom: 20, borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  drawerLogo: { color: GREEN, fontSize: 42, fontWeight: '900', lineHeight: 46 },
+  drawerBrandName: { color: GREEN, fontSize: 17, fontWeight: '900', letterSpacing: 3 },
+  drawerBrandSub: { color: '#aeb8b1', fontSize: 8, letterSpacing: 4, marginTop: 2 },
+  drawerCaption: { color: '#78877d', fontSize: 9, fontWeight: '800', letterSpacing: 1.6, marginBottom: 12, marginLeft: 8 },
+  drawerItem: { minHeight: 51, flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 12, borderRadius: 10, marginBottom: 5 },
+  drawerItemActive: { backgroundColor: '#111815', borderWidth: 1, borderColor: '#26382c' },
+  drawerItemIcon: { width: 24, color: '#89968d', fontSize: 21, textAlign: 'center' },
+  drawerItemText: { color: '#e5ece7', fontSize: 13, fontWeight: '600' },
+  drawerItemTextActive: { color: GREEN, fontWeight: '900' },
+  drawerDivider: { height: 1, backgroundColor: '#202b24', marginVertical: 12 },
+  drawerFooter: { marginTop: 'auto', padding: 12, borderWidth: 1, borderColor: '#26352b', borderRadius: 10 },
+  drawerFooterText: { color: GREEN, fontSize: 10, fontWeight: '900', letterSpacing: 1.2 },
+  drawerFooterSub: { color: '#9aa79e', fontSize: 10, marginTop: 5 },
   logo: { fontSize: 17, fontWeight: '900', color: '#f4f7f5', letterSpacing: 0.3 },
   tagline: { fontSize: 8, color: '#9aa79e', letterSpacing: 2, marginTop: 4 },
   headerBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: '#304238', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
@@ -531,13 +574,6 @@ const styles = StyleSheet.create({
   orderStatus: { color: GREEN, fontSize: 11, fontWeight: '900', marginTop: 9 },
   feedback: { color: GREEN, fontSize: 12, lineHeight: 18, marginTop: 12 },
   version: { color: '#718077', textAlign: 'center', fontSize: 9, letterSpacing: 1.4, marginTop: 18 },
-  nav: { minHeight: 82, marginBottom: 10, backgroundColor: '#101612', borderTopWidth: 1, borderTopColor: '#253229', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingHorizontal: 3, paddingTop: 5, paddingBottom: 8 },
-  navItem: { flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  navIcon: { color: '#78877d', fontSize: 19, height: 23 },
-  navIconActive: { color: GREEN },
-  navText: { color: '#89968d', fontSize: 9, fontWeight: '600' },
-  navTextActive: { color: GREEN, fontWeight: '900' },
-  navIndicator: { width: 15, height: 2, borderRadius: 2, backgroundColor: 'transparent', marginTop: 2 },
-  navIndicatorActive: { width: 24, backgroundColor: GREEN },
+
   footer: { color: '#66746b', textAlign: 'center', fontSize: 8, letterSpacing: 1, marginTop: 23, marginBottom: 8 },
 });
