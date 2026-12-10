@@ -251,7 +251,7 @@ export default function App() {
               <Text style={styles.dashboardWelcome}>{user?.displayName ? `Bonjour, ${user.displayName.split(' ')[0]}` : 'Bienvenue,'}</Text>
               <Text style={styles.dashboardBrand}>HASTA PRODUCTION</Text>
               <Text style={styles.dashboardSubtitle}>Gérez vos commandes et suivez vos projets en toute simplicité.</Text>
-              <ActionButton label={user ? 'Passer une commande' : 'Me connecter à mon compte'} onPress={() => setActive(user ? 'Commandes' : 'Compte')} />
+              <ActionButton label={user ? 'Passer une commande' : 'Me connecter à mon compte'} onPress={() => navigateTo(user ? 'Commandes' : 'Compte')} />
             </View>
           </ImageBackground>
 
@@ -465,7 +465,7 @@ export default function App() {
                   key={tab.label}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
-                  onPress={() => closeDrawer(() => setActive(tab.label))}
+                  onPress={() => closeDrawer(() => navigateTo(tab.label))}
                   activeOpacity={0.8}
                   style={[styles.drawerItem, selected && styles.drawerItemActive]}
                 >
