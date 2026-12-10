@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
+  BackHandler,
   Animated,
   Easing,
   Image,
@@ -133,6 +134,33 @@ export default function App() {
       if (afterClose) afterClose();
     });
   };
+
+  const navigationHistory = useRef<Tab[]>([]);
+  const navigateTo = (next: Tab) => {
+    if (next === active) return;
+    navigationHistory.current.push(active);
+    setActive(next);
+  };
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (menuOpen) {
+        closeDrawer();
+        return true;
+      }
+      const previous = navigationHistory.current.pop();
+      if (previous) {
+        setActive(previous);
+        return true;
+      }
+      if (active !== 'Accueil') {
+        navigateTo('Accueil');
+        return true;
+      }
+      return false;
+    });
+    return () => subscription.remove();
+  }, [active, menuOpen]);
   const [user, setUser] = useState<User | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [authName, setAuthName] = useState('');
@@ -194,7 +222,7 @@ export default function App() {
   };
 
   const submitOrder = async () => {
-    if (!user) { setActive('Compte'); setFeedback('Connectez-vous pour passer une commande.'); return; }
+    if (!user) { navigateTo('Compte'); setFeedback('Connectez-vous pour passer une commande.'); return; }
     if (!orderDescription.trim()) { setFeedback('Décrivez votre projet avant de continuer.'); return; }
     setOrderBusy(true); setFeedback('');
     try {
@@ -236,7 +264,7 @@ export default function App() {
 
           <View style={styles.dashboardSectionHeader}>
             <View><Text style={styles.dashboardSectionTitle}>Commandes récentes</Text><Text style={styles.muted}>Suivez l'évolution de vos projets.</Text></View>
-            <TouchableOpacity onPress={() => setActive('Commandes')} style={styles.viewAllButton}><Text style={styles.viewAllText}>Voir tout  ›</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => navigateTo('Commandes')} style={styles.viewAllButton}><Text style={styles.viewAllText}>Voir tout  ›</Text></TouchableOpacity>
           </View>
           {!user ? (
             <View style={styles.dashboardEmpty}><Text style={styles.muted}>Connectez-vous pour consulter vos commandes et leur avancement.</Text></View>
@@ -244,7 +272,7 @@ export default function App() {
             const status = String(item.status || 'Reçue');
             const statusColor = /annul/i.test(status) ? RED : /termin|livr/i.test(status) ? GREEN : '#f5c542';
             return (
-              <TouchableOpacity key={item.id} style={styles.recentOrder} onPress={() => setActive('Commandes')} activeOpacity={0.8}>
+              <TouchableOpacity key={item.id} style={styles.recentOrder} onPress={() => navigateTo('Commandes')} activeOpacity={0.8}>
                 <View style={styles.recentOrderIcon}><Text style={styles.recentOrderIconText}>{index % 2 === 0 ? '▣' : '▤'}</Text></View>
                 <View style={styles.recentOrderInfo}>
                   <Text style={styles.recentOrderTitle} numberOfLines={1}>{item.service || 'Commande'}</Text>
@@ -254,7 +282,7 @@ export default function App() {
                 <View style={[styles.statusPill, { borderColor: statusColor }]}><Text style={[styles.statusPillText, { color: statusColor }]}>{status}</Text></View>
               </TouchableOpacity>
             );
-          }) : <View style={styles.dashboardEmpty}><Text style={styles.muted}>Aucune commande pour le moment.</Text><ActionButton label="Créer une commande" onPress={() => setActive('Commandes')} /></View>}
+          }) : <View style={styles.dashboardEmpty}><Text style={styles.muted}>Aucune commande pour le moment.</Text><ActionButton label="Créer une commande" onPress={() => navigateTo('Commandes')} /></View>}
 
           <View style={styles.dashboardHelp}>
             <Text style={styles.dashboardHelpTitle}>Besoin d'aide ?</Text>
@@ -262,9 +290,9 @@ export default function App() {
             <ActionButton label="Nous contacter" onPress={() => openExternal(WHATSAPP)} secondary />
           </View>
           <View style={styles.dashboardQuickLinks}>
-            <TouchableOpacity onPress={() => setActive('Services')}><Text style={styles.dashboardQuickLink}>Nos services  →</Text></TouchableOpacity>
-            <TouchableOpacity onPress={() => setActive('Galerie')}><Text style={styles.dashboardQuickLink}>Notre galerie  →</Text></TouchableOpacity>
-            <TouchableOpacity onPress={() => setActive('Compte')}><Text style={styles.dashboardQuickLink}>Mon compte  →</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => navigateTo('Services')}><Text style={styles.dashboardQuickLink}>Nos services  →</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => navigateTo('Galerie')}><Text style={styles.dashboardQuickLink}>Notre galerie  →</Text></TouchableOpacity>
+            <TouchableOpacity onPress={() => navigateTo('Compte')}><Text style={styles.dashboardQuickLink}>Mon compte  →</Text></TouchableOpacity>
           </View>
         </>
       );
@@ -317,7 +345,7 @@ export default function App() {
           {!user ? <View style={styles.emptyPanel}>
             <Text style={styles.cardTitle}>Connexion nécessaire</Text>
             <Text style={styles.muted}>Connectez-vous pour créer et consulter vos commandes.</Text>
-            <ActionButton label="Me connecter" onPress={() => setActive('Compte')} />
+            <ActionButton label="Me connecter" onPress={() => navigateTo('Compte')} />
           </View> : <>
             <View style={styles.formCard}>
               <Text style={styles.cardTitle}>Nouvelle commande</Text>
@@ -365,7 +393,7 @@ export default function App() {
           <Text style={styles.cardTitle}>Bonjour, {user.displayName || user.email}</Text>
           <Text style={styles.muted}>{user.email}</Text>
           <Text style={styles.muted}>Commandes enregistrées : {orders.length}</Text>
-          <ActionButton label="Voir mes commandes" onPress={() => setActive('Commandes')} />
+          <ActionButton label="Voir mes commandes" onPress={() => navigateTo('Commandes')} />
           <ActionButton label="Me déconnecter" secondary onPress={() => signOut(auth).then(() => setFeedback('Vous êtes déconnecté.'))} />
           {!!feedback && <Text style={styles.feedback}>{feedback}</Text>}
         </View>}
@@ -406,11 +434,11 @@ export default function App() {
           <Text style={styles.tagline}>LA PASSION DE LA CRÉATIVITÉ</Text>
         </View>
         <View style={styles.headerActions}>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => setActive('Compte')} style={styles.notificationButton}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => navigateTo('Compte')} style={styles.notificationButton}>
             <Text style={styles.notificationIcon}>♧</Text>
             {notifications.filter((item: any) => !item.read).length > 0 && <View style={styles.notificationBadge}><Text style={styles.notificationBadgeText}>{notifications.filter((item: any) => !item.read).length}</Text></View>}
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => setActive('Compte')} style={styles.headerBadge}><Text style={styles.headerBadgeText}>{user ? 'MON COMPTE' : 'CONNEXION'}  ⌄</Text></TouchableOpacity>
+          <TouchableOpacity onPress={() => navigateTo('Compte')} style={styles.headerBadge}><Text style={styles.headerBadgeText}>{user ? 'MON COMPTE' : 'CONNEXION'}  ⌄</Text></TouchableOpacity>
         </View>
       </View>
 
@@ -425,7 +453,7 @@ export default function App() {
         <View style={styles.drawerLayer}>
           <Animated.View style={[styles.drawer, { transform: [{ translateX: drawerX }] }]}>
             <View style={styles.drawerBrandBlock}>
-              <Text style={styles.drawerLogo}>H<Text style={{ color: RED }}>P</Text></Text>
+              <Image source={{ uri: 'https://raw.githubusercontent.com/hastaproduction/Hasta-pro/main/images/logo.png' }} style={styles.drawerLogoImage} resizeMode="contain" accessibilityLabel="Logo HASTA PRODUCTION" />
               <Text style={styles.drawerBrandName}>HASTA</Text>
               <Text style={styles.drawerBrandSub}>PRODUCTION</Text>
             </View>
@@ -451,7 +479,7 @@ export default function App() {
               <Text style={styles.drawerItemIcon}>?</Text>
               <Text style={styles.drawerItemText}>Assistance</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.drawerItem} onPress={() => closeDrawer(() => { if (user) signOut(auth); else setActive('Compte'); })}>
+            <TouchableOpacity style={styles.drawerItem} onPress={() => closeDrawer(() => { if (user) signOut(auth); else navigateTo('Compte'); })}>
               <Text style={styles.drawerItemIcon}>↪</Text>
               <Text style={styles.drawerItemText}>{user ? 'Déconnexion' : 'Connexion'}</Text>
             </TouchableOpacity>
@@ -477,7 +505,7 @@ const styles = StyleSheet.create({
   drawerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.16)' },
   drawer: { position: 'absolute', top: 0, bottom: 0, left: 0, zIndex: 2, width: 276, maxWidth: '84%', backgroundColor: 'rgba(5,7,6,0.86)', borderRightWidth: 1, borderRightColor: 'rgba(53,232,117,0.24)', paddingHorizontal: 15, paddingTop: 22, paddingBottom: 18, elevation: 18, shadowColor: '#000', shadowOffset: { width: 5, height: 0 }, shadowOpacity: 0.3, shadowRadius: 12 },
   drawerBrandBlock: { alignItems: 'center', paddingVertical: 12, marginBottom: 20, borderBottomWidth: 1, borderBottomColor: '#202b24' },
-  drawerLogo: { color: GREEN, fontSize: 42, fontWeight: '900', lineHeight: 46 },
+  drawerLogoImage: { width: 88, height: 88, marginBottom: 4 },
   drawerBrandName: { color: GREEN, fontSize: 17, fontWeight: '900', letterSpacing: 3 },
   drawerBrandSub: { color: '#aeb8b1', fontSize: 8, letterSpacing: 4, marginTop: 2 },
   drawerCaption: { color: '#78877d', fontSize: 9, fontWeight: '800', letterSpacing: 1.6, marginBottom: 12, marginLeft: 8 },
