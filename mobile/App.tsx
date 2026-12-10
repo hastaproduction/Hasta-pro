@@ -503,9 +503,9 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BG },
-  globalBackground: { ...StyleSheet.absoluteFillObject },
+  globalBackground: { position: 'absolute', top: 104, left: 0, right: 0, bottom: 0 },
   globalBackgroundImage: { opacity: 0.48 },
-  header: { minHeight: 94, paddingHorizontal: 11, paddingTop: 12, paddingBottom: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  header: { minHeight: 104, paddingHorizontal: 11, paddingTop: 18, paddingBottom: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
   menuTrigger: { width: 38, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: 5 },
   menuTriggerIcon: { color: '#f4f7f5', fontSize: 25, fontWeight: '500' },
   headerBrand: { flex: 1 },
