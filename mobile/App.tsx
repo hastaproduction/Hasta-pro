@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
+  Animated,
+  Easing,
   Image,
   ImageBackground,
   Linking,
@@ -116,6 +118,21 @@ function BrandLine() {
 export default function App() {
   const [active, setActive] = useState<Tab>('Accueil');
   const [menuOpen, setMenuOpen] = useState(false);
+  const drawerX = useRef(new Animated.Value(-320)).current;
+  const backdropOpacity = drawerX.interpolate({ inputRange: [-320, 0], outputRange: [0, 1] });
+
+  const openDrawer = () => {
+    drawerX.setValue(-320);
+    setMenuOpen(true);
+    Animated.timing(drawerX, { toValue: 0, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  };
+
+  const closeDrawer = (afterClose?: () => void) => {
+    Animated.timing(drawerX, { toValue: -320, duration: 220, easing: Easing.in(Easing.cubic), useNativeDriver: true }).start(() => {
+      setMenuOpen(false);
+      if (afterClose) afterClose();
+    });
+  };
   const [user, setUser] = useState<User | null>(null);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [authName, setAuthName] = useState('');
@@ -381,7 +398,7 @@ export default function App() {
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={BG} />
       <View style={styles.header}>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ouvrir le menu" onPress={() => setMenuOpen(true)} style={styles.menuTrigger}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ouvrir le menu" onPress={openDrawer} style={styles.menuTrigger}>
           <Text style={styles.menuTriggerIcon}>☰</Text>
         </TouchableOpacity>
         <View style={styles.headerBrand}>
@@ -406,8 +423,7 @@ export default function App() {
 
       {menuOpen && (
         <View style={styles.drawerLayer}>
-          <TouchableOpacity style={styles.drawerBackdrop} activeOpacity={1} onPress={() => setMenuOpen(false)} />
-          <View style={styles.drawer}>
+          <Animated.View style={[styles.drawer, { transform: [{ translateX: drawerX }] }]}>
             <View style={styles.drawerBrandBlock}>
               <Text style={styles.drawerLogo}>H<Text style={{ color: RED }}>P</Text></Text>
               <Text style={styles.drawerBrandName}>HASTA</Text>
@@ -421,7 +437,7 @@ export default function App() {
                   key={tab.label}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
-                  onPress={() => { setActive(tab.label); setMenuOpen(false); }}
+                  onPress={() => closeDrawer(() => setActive(tab.label))}
                   activeOpacity={0.8}
                   style={[styles.drawerItem, selected && styles.drawerItemActive]}
                 >
@@ -431,16 +447,19 @@ export default function App() {
               );
             })}
             <View style={styles.drawerDivider} />
-            <TouchableOpacity style={styles.drawerItem} onPress={() => { setMenuOpen(false); openExternal(WHATSAPP); }}>
+            <TouchableOpacity style={styles.drawerItem} onPress={() => closeDrawer(() => openExternal(WHATSAPP))}>
               <Text style={styles.drawerItemIcon}>?</Text>
               <Text style={styles.drawerItemText}>Assistance</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.drawerItem} onPress={() => { setMenuOpen(false); if (user) signOut(auth); else setActive('Compte'); }}>
+            <TouchableOpacity style={styles.drawerItem} onPress={() => closeDrawer(() => { if (user) signOut(auth); else setActive('Compte'); })}>
               <Text style={styles.drawerItemIcon}>↪</Text>
               <Text style={styles.drawerItemText}>{user ? 'Déconnexion' : 'Connexion'}</Text>
             </TouchableOpacity>
             <View style={styles.drawerFooter}><Text style={styles.drawerFooterText}>HASTA PRODUCTION</Text><Text style={styles.drawerFooterSub}>La passion de la créativité</Text></View>
-          </View>
+          </Animated.View>
+          <Animated.View pointerEvents="box-none" style={[styles.drawerBackdropWrap, { opacity: backdropOpacity }]}>
+            <TouchableOpacity style={styles.drawerBackdrop} activeOpacity={1} onPress={() => closeDrawer()} />
+          </Animated.View>
         </View>
       )}
     </SafeAreaView>
@@ -454,8 +473,9 @@ const styles = StyleSheet.create({
   menuTriggerIcon: { color: '#f4f7f5', fontSize: 25, fontWeight: '500' },
   headerBrand: { flex: 1 },
   drawerLayer: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 50, flexDirection: 'row' },
-  drawerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.72)' },
-  drawer: { width: 276, maxWidth: '84%', backgroundColor: '#050706', borderRightWidth: 1, borderRightColor: '#26352b', paddingHorizontal: 15, paddingTop: 22, paddingBottom: 18 },
+  drawerBackdropWrap: { ...StyleSheet.absoluteFillObject, left: 0 },
+  drawerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.16)' },
+  drawer: { position: 'absolute', top: 0, bottom: 0, left: 0, width: 276, maxWidth: '84%', backgroundColor: 'rgba(5,7,6,0.86)', borderRightWidth: 1, borderRightColor: 'rgba(53,232,117,0.24)', paddingHorizontal: 15, paddingTop: 22, paddingBottom: 18, elevation: 18, shadowColor: '#000', shadowOffset: { width: 5, height: 0 }, shadowOpacity: 0.3, shadowRadius: 12 },
   drawerBrandBlock: { alignItems: 'center', paddingVertical: 12, marginBottom: 20, borderBottomWidth: 1, borderBottomColor: '#202b24' },
   drawerLogo: { color: GREEN, fontSize: 42, fontWeight: '900', lineHeight: 46 },
   drawerBrandName: { color: GREEN, fontSize: 17, fontWeight: '900', letterSpacing: 3 },
