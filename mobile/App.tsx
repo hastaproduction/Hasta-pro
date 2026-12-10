@@ -380,7 +380,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BG },
-  header: { minHeight: 70, paddingHorizontal: 19, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
+  header: { minHeight: 84, paddingHorizontal: 19, paddingTop: 12, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
   logo: { fontSize: 17, fontWeight: '900', color: '#f4f7f5', letterSpacing: 0.3 },
   tagline: { fontSize: 8, color: '#9aa79e', letterSpacing: 2, marginTop: 4 },
   headerBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderColor: '#304238', borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7 },
@@ -445,7 +445,7 @@ const styles = StyleSheet.create({
   orderStatus: { color: GREEN, fontSize: 11, fontWeight: '900', marginTop: 9 },
   feedback: { color: GREEN, fontSize: 12, lineHeight: 18, marginTop: 12 },
   version: { color: '#718077', textAlign: 'center', fontSize: 9, letterSpacing: 1.4, marginTop: 18 },
-  nav: { minHeight: 72, backgroundColor: '#101612', borderTopWidth: 1, borderTopColor: '#253229', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingHorizontal: 3, paddingTop: 5, paddingBottom: 4 },
+  nav: { minHeight: 82, marginBottom: 10, backgroundColor: '#101612', borderTopWidth: 1, borderTopColor: '#253229', flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingHorizontal: 3, paddingTop: 5, paddingBottom: 8 },
   navItem: { flex: 1, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 2 },
   navIcon: { color: '#78877d', fontSize: 19, height: 23 },
   navIconActive: { color: GREEN },
