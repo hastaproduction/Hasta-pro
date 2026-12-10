@@ -424,6 +424,12 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <ImageBackground
+        source={{ uri: 'https://raw.githubusercontent.com/hastaproduction/Hasta-pro/main/images/fondo-hasta-global.webp' }}
+        style={styles.globalBackground}
+        imageStyle={styles.globalBackgroundImage}
+        resizeMode="cover"
+      />
       <StatusBar barStyle="light-content" backgroundColor={BG} />
       <View style={styles.header}>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ouvrir le menu" onPress={openDrawer} style={styles.menuTrigger}>
@@ -496,6 +502,8 @@ export default function App() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: BG },
+  globalBackground: { ...StyleSheet.absoluteFillObject },
+  globalBackgroundImage: { opacity: 0.48 },
   header: { minHeight: 94, paddingHorizontal: 11, paddingTop: 12, paddingBottom: 9, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: '#202b24' },
   menuTrigger: { width: 38, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: 5 },
   menuTriggerIcon: { color: '#f4f7f5', fontSize: 25, fontWeight: '500' },
